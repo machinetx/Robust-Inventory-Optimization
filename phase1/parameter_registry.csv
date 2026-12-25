@@ -1,0 +1,561 @@
+﻿mode,sku_id,parameter_name,current_value,unit,evidence_level,source_file,calculation_formula,provenance
+benchmark,FOODS_2_197,purchase_cost,2.46,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_2_197,selling_price_reference,3.28,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_2_197,holding_cost,0.011826923076923077,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_2_197,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_2_197,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_2_197,unit_margin,0.8199999999999998,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_2_197,unrealized_margin,0.8199999999999998,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_2_197,fixed_order_cost,37.187,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_2_197,minimum_order_quantity,38,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_2_197,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_2_197,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_2_197,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_2_197,minimum_feasible_order,38,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_2_197,reference_weekly_demand,151.16666666666666,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_2_197,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_2_197,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_2_197,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_080,purchase_cost,1.26,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_080,selling_price_reference,1.68,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_080,holding_cost,0.006057692307692307,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_080,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_080,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_080,unit_margin,0.41999999999999993,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_080,unrealized_margin,0.41999999999999993,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_080,fixed_order_cost,16.107,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_080,minimum_order_quantity,32,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_080,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_080,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_080,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_080,minimum_feasible_order,32,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_080,reference_weekly_demand,127.83333333333333,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_080,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_080,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_080,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_090,purchase_cost,1.1099999999999999,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_090,selling_price_reference,1.48,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_090,holding_cost,0.005336538461538461,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_090,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_090,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_090,unit_margin,0.3700000000000001,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_090,unrealized_margin,0.3700000000000001,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_090,fixed_order_cost,61.75762499999999,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_090,minimum_order_quantity,140,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_090,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_090,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_090,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_090,minimum_feasible_order,140,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_090,reference_weekly_demand,556.375,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_090,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_090,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_090,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_252,purchase_cost,1.185,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_252,selling_price_reference,1.58,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_252,holding_cost,0.005697115384615385,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_252,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_252,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_252,unit_margin,0.395,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_252,unrealized_margin,0.395,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_252,fixed_order_cost,41.5885625,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_252,minimum_order_quantity,88,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_252,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_252,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_252,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_252,minimum_feasible_order,88,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_252,reference_weekly_demand,350.9583333333333,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_252,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_252,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_252,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_318,purchase_cost,1.1099999999999999,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_318,selling_price_reference,1.48,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_318,holding_cost,0.005336538461538461,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_318,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_318,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_318,unit_margin,0.3700000000000001,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_318,unrealized_margin,0.3700000000000001,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_318,fixed_order_cost,9.735624999999999,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_318,minimum_order_quantity,22,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_318,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_318,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_318,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_318,minimum_feasible_order,22,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_318,reference_weekly_demand,87.70833333333333,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_318,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_318,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_318,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_541,purchase_cost,0.75,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_541,selling_price_reference,1.0,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_541,holding_cost,0.003605769230769231,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_541,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_541,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_541,unit_margin,0.25,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_541,unrealized_margin,0.25,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_541,fixed_order_cost,13.400000000000002,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_541,minimum_order_quantity,45,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_541,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_541,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_541,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_541,minimum_feasible_order,45,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_541,reference_weekly_demand,178.66666666666666,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_541,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_541,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_541,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_555,purchase_cost,1.26,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_555,selling_price_reference,1.68,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_555,holding_cost,0.006057692307692307,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_555,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_555,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_555,unit_margin,0.41999999999999993,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_555,unrealized_margin,0.41999999999999993,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_555,fixed_order_cost,18.359250000000003,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_555,minimum_order_quantity,37,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_555,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_555,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_555,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_555,minimum_feasible_order,37,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_555,reference_weekly_demand,145.70833333333334,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_555,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_555,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_555,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_586,purchase_cost,1.26,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_586,selling_price_reference,1.68,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_586,holding_cost,0.006057692307692307,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_586,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_586,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_586,unit_margin,0.41999999999999993,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_586,unrealized_margin,0.41999999999999993,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_586,fixed_order_cost,45.255,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_586,minimum_order_quantity,90,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_586,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_586,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_586,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_586,minimum_feasible_order,90,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_586,reference_weekly_demand,359.1666666666667,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_586,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_586,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_586,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_587,purchase_cost,1.8599999999999999,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_587,selling_price_reference,2.48,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_587,holding_cost,0.008942307692307692,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_587,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_587,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_587,unit_margin,0.6200000000000001,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_587,unrealized_margin,0.6200000000000001,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_587,fixed_order_cost,25.575,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_587,minimum_order_quantity,35,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_587,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_587,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_587,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_587,minimum_feasible_order,35,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_587,reference_weekly_demand,137.5,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_587,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_587,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_587,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_635,purchase_cost,0.75,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_635,selling_price_reference,1.0,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_635,holding_cost,0.003605769230769231,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_635,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_635,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_635,unit_margin,0.25,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_635,unrealized_margin,0.25,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_635,fixed_order_cost,11.734375000000002,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_635,minimum_order_quantity,40,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_635,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_635,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_635,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_635,minimum_feasible_order,40,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_635,reference_weekly_demand,156.45833333333334,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_635,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_635,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_635,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_714,purchase_cost,1.185,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_714,selling_price_reference,1.58,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_714,holding_cost,0.005697115384615385,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_714,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_714,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_714,unit_margin,0.395,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_714,unrealized_margin,0.395,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_714,fixed_order_cost,24.2974375,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_714,minimum_order_quantity,52,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_714,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_714,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_714,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_714,minimum_feasible_order,52,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_714,reference_weekly_demand,205.04166666666666,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_714,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_714,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_714,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,FOODS_3_808,purchase_cost,0.75,USD/item,E,configs/benchmark.json,price*(1-gross_margin),experimental_assumption
+benchmark,FOODS_3_808,selling_price_reference,1.0,USD/item,A,phase1/decision_inputs.csv,last closed valid price,observation
+benchmark,FOODS_3_808,holding_cost,0.003605769230769231,USD/item/week,E,configs/benchmark.json,c*annual_holding_rate/52,experimental_assumption
+benchmark,FOODS_3_808,backorder_cost,0.25,USD/item/week,E,configs/benchmark.json,independent configured weekly delay cost,experimental_assumption
+benchmark,FOODS_3_808,lost_sales_penalty,0.0,USD/item,E,configs/benchmark.json,unit_margin*extra_loss_factor,experimental_assumption
+benchmark,FOODS_3_808,unit_margin,0.25,USD/item,E,configs/benchmark.json,price-c,experimental_assumption
+benchmark,FOODS_3_808,unrealized_margin,0.25,USD/item,E,configs/benchmark.json,unit_margin per missed sale,experimental_assumption
+benchmark,FOODS_3_808,fixed_order_cost,10.468750000000002,USD/sku-order,E,configs/benchmark.json,kappa*c*reference_weekly_demand or fixed amount,experimental_assumption
+benchmark,FOODS_3_808,minimum_order_quantity,35,item/order,E,configs/benchmark.json,ratio ceiling / fixed / pack,experimental_assumption
+benchmark,FOODS_3_808,order_multiple,1,item/lot,E,configs/benchmark.json,pack size,experimental_assumption
+benchmark,FOODS_3_808,lead_time,1,week,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_808,unit_volume,1,standard_slot/item,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_808,minimum_feasible_order,35,item,E,configs/benchmark.json,"max(1,ceil(MOQ/multiple))*multiple",experimental_assumption
+benchmark,FOODS_3_808,reference_weekly_demand,139.58333333333334,item/week,B,phase1/decision_inputs.csv,training tail mean,historical_statistic
+benchmark,FOODS_3_808,gross_margin,0.25,fraction,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_808,annual_holding_rate,0.25,fraction/year,E,configs/benchmark.json,configured,experimental_assumption
+benchmark,FOODS_3_808,is_divisible,False,boolean,E,configs/benchmark.json,quantity convention,experimental_assumption
+benchmark,ALL,purchasing_budget,3470.121875,USD/week,E,configs/benchmark.json,beta*sum(c*d),experimental_assumption
+benchmark,ALL,warehouse_capacity,7788.5,standard_slot,E,configs/benchmark.json,capacity_weeks*sum(v*d),experimental_assumption
+benchmark,FOODS_2_197,on_hand,152,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_2_197,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_2_197,in_transit,152,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_080,on_hand,128,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_080,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_080,in_transit,128,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_090,on_hand,557,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_090,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_090,in_transit,557,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_252,on_hand,351,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_252,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_252,in_transit,351,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_318,on_hand,88,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_318,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_318,in_transit,88,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_541,on_hand,179,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_541,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_541,in_transit,179,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_555,on_hand,146,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_555,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_555,in_transit,146,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_586,on_hand,360,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_586,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_586,in_transit,360,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_587,on_hand,138,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_587,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_587,in_transit,138,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_635,on_hand,157,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_635,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_635,in_transit,157,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_714,on_hand,206,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_714,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_714,in_transit,206,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_808,on_hand,140,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_808,backorders,0,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,FOODS_3_808,in_transit,140,item,E,configs/benchmark.json,opening balance / sum remaining,experimental_assumption
+benchmark,CONFIG,split,"[['training', '2011-01-29', '2014-11-21', 199], ['validation', '2014-11-22', '2015-05-22', 26], ['testing', '2015-05-23', '2016-05-20', 52], ['excluded', '2016-05-21', '2016-05-22', 1]]",see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,selection,"{'count': 12, 'min_history': 52, 'min_nonzero': 52, 'min_active': 0.5, 'min_price': 0.8, 'method': 'total', 'max_price_age': 4, 'seed': 240, 'whitelist': None}",see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,interface_counts,"[12, 50, 100]",see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,window,24,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,windows,"[8, 16, 24, 52]",see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,currency,USD,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,capacity_unit,standard_slot,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,quantity_unit,item,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,time_unit,week,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,gross_margin,0.25,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,annual_holding_rate,0.25,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,fixed_mode,normalized_fixed_cost,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,kappa,0.1,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,fixed_currency_amount,40,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,extra_loss_factor,0,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,backorder_cost,0.25,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,moq_mode,ratio,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,moq_ratio,0.25,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,fixed_moq,1,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,order_multiple,1,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,lead_time,1,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,unit_volume,1,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,sku_overrides,{},see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,beta,1.1,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,capacity_weeks,3,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,budget_mode,coverage,see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+benchmark,CONFIG,initialization,"{'mode': 'warm', 'on_hand_weeks': 1, 'pipeline_weeks_per_order': 1}",see data_contract.md,E,configs/benchmark.json,explicit configuration,experimental_assumption
+legacy,FOODS_3_090,purchase_cost,0.94,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_090,selling_price_reference,1.5708333333333335,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_090,holding_cost,0.028,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_090,backorder_cost,2.83,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_090,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_090,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_090,minimum_order_quantity,132,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_090,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_090,lead_time,1,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_090,unit_volume,2.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_090,reference_weekly_demand,264.94,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_090,demand_deviation,568.06,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_090,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_586,purchase_cost,1.01,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_586,selling_price_reference,1.68,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_586,holding_cost,0.03,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_586,backorder_cost,3.02,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_586,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_586,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_586,minimum_order_quantity,127,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_586,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_586,lead_time,2,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_586,unit_volume,1.5,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_586,reference_weekly_demand,254.88,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_586,demand_deviation,84.12,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_586,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_252,purchase_cost,0.95,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_252,selling_price_reference,1.58,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_252,holding_cost,0.028,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_252,backorder_cost,2.84,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_252,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_252,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_252,minimum_order_quantity,114,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_252,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_252,lead_time,1,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_252,unit_volume,1.5,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_252,reference_weekly_demand,228.81,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_252,demand_deviation,65.19,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_252,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_120,purchase_cost,2.99,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_120,selling_price_reference,4.98,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_120,holding_cost,0.09,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_120,backorder_cost,8.96,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_120,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_120,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_120,minimum_order_quantity,105,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_120,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_120,lead_time,2,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_120,unit_volume,1.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_120,reference_weekly_demand,210.62,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_120,demand_deviation,180.38,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_120,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_714,purchase_cost,0.95,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_714,selling_price_reference,1.58,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_714,holding_cost,0.028,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_714,backorder_cost,2.84,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_714,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_714,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_714,minimum_order_quantity,70,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_714,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_714,lead_time,2,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_714,unit_volume,1.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_714,reference_weekly_demand,139.25,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_714,demand_deviation,120.75,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_714,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_587,purchase_cost,1.49,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_587,selling_price_reference,2.48,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_587,holding_cost,0.045,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_587,backorder_cost,4.46,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_587,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_587,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_587,minimum_order_quantity,85,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_587,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_587,lead_time,1,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_587,unit_volume,2.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_587,reference_weekly_demand,170.19,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_587,demand_deviation,47.81,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_587,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_808,purchase_cost,0.6,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_808,selling_price_reference,1.0,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_808,holding_cost,0.018,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_808,backorder_cost,1.8,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_808,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_808,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_808,minimum_order_quantity,9,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_808,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_808,lead_time,2,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_808,unit_volume,2.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_808,reference_weekly_demand,18.62,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_808,demand_deviation,41.38,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_808,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_2_197,purchase_cost,2.05,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_2_197,selling_price_reference,3.42,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_2_197,holding_cost,0.061,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_2_197,backorder_cost,6.16,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_2_197,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_2_197,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_2_197,minimum_order_quantity,54,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_2_197,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_2_197,lead_time,1,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_2_197,unit_volume,1.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_2_197,reference_weekly_demand,108.88,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_2_197,demand_deviation,28.12,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_2_197,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_080,purchase_cost,1.01,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_080,selling_price_reference,1.68,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_080,holding_cost,0.03,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_080,backorder_cost,3.02,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_080,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_080,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_080,minimum_order_quantity,60,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_080,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_080,lead_time,2,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_080,unit_volume,1.5,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_080,reference_weekly_demand,119.81,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_080,demand_deviation,29.95,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_080,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_555,purchase_cost,1.01,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_555,selling_price_reference,1.68,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_555,holding_cost,0.03,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_555,backorder_cost,3.02,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_555,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_555,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_555,minimum_order_quantity,59,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_555,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_555,lead_time,1,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_555,unit_volume,1.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_555,reference_weekly_demand,117.94,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_555,demand_deviation,42.06,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_555,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_541,purchase_cost,0.6,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_541,selling_price_reference,1.0,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_541,holding_cost,0.018,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_541,backorder_cost,1.8,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_541,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_541,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_541,minimum_order_quantity,5,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_541,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_541,lead_time,2,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_541,unit_volume,2.0,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_541,reference_weekly_demand,10.88,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_541,demand_deviation,21.12,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_541,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,FOODS_3_741,purchase_cost,0.81,USD/legacy_continuous_item,E,configs/legacy.json,"price*0.6, round(2)",experimental_assumption
+legacy,FOODS_3_741,selling_price_reference,1.3500000000000003,USD/legacy_continuous_item,B,m5_subset_weekly.csv,mean(24 labels),historical_statistic
+legacy,FOODS_3_741,holding_cost,0.024,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(0.03*c,3)",experimental_assumption
+legacy,FOODS_3_741,backorder_cost,2.43,USD/legacy_continuous_item/week,E,configs/legacy.json,"round(1.8*price,2)",experimental_assumption
+legacy,FOODS_3_741,lost_sales_penalty,,USD/legacy_continuous_item,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_741,fixed_order_cost,40,USD/sku-order,E,configs/legacy.json,40,experimental_assumption
+legacy,FOODS_3_741,minimum_order_quantity,42,legacy_continuous_item/order,E,configs/legacy.json,round(0.5*mean),experimental_assumption
+legacy,FOODS_3_741,order_multiple,,legacy_continuous_item/lot,U,configs/legacy.json,not modelled,not_implemented
+legacy,FOODS_3_741,lead_time,1,week,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_741,unit_volume,1.5,legacy_volume/legacy_continuous_item,E,configs/legacy.json,cycle by sku,experimental_assumption
+legacy,FOODS_3_741,reference_weekly_demand,83.0,legacy_continuous_item/week,B,m5_subset_weekly.csv,first 16 mean rounded,historical_statistic
+legacy,FOODS_3_741,demand_deviation,36.0,legacy_continuous_item/week,E,m5_subset_weekly.csv,"round(max(max-mean,floor*mean),2)",experimental_assumption
+legacy,FOODS_3_741,is_divisible,True,boolean,E,configs/legacy.json,quantity convention,experimental_assumption
+legacy,ALL,purchasing_budget,2058.96,USD/week,E,configs/legacy.json,beta*sum(c*d),experimental_assumption
+legacy,ALL,warehouse_capacity,2155.35,legacy_volume,E,configs/legacy.json,capacity_weeks*sum(v*d),experimental_assumption
+legacy,FOODS_3_090,on_hand,264.94,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_090,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_090,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_586,on_hand,254.88,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_586,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_586,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_252,on_hand,228.81,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_252,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_252,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_120,on_hand,210.62,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_120,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_120,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_714,on_hand,139.25,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_714,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_714,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_587,on_hand,170.19,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_587,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_587,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_808,on_hand,18.62,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_808,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_808,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_2_197,on_hand,108.88,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_2_197,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_2_197,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_080,on_hand,119.81,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_080,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_080,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_555,on_hand,117.94,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_555,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_555,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_541,on_hand,10.88,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_541,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_541,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_741,on_hand,83.0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_741,backorders,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,FOODS_3_741,in_transit,0,legacy_continuous_item,E,configs/legacy.json,opening balance / sum remaining,experimental_assumption
+legacy,CONFIG,purchase_ratio,0.6,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,fixed_order_cost,40,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,weekly_holding,0.03,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,backorder_ratio,1.8,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,moq_ratio,0.5,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,lead_cycle,"[1, 2]",see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,volume_cycle,"[1, 1.5, 2]",see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,beta,0.9,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,capacity_weeks,0.85,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,radius_floor,0.25,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,opening_weeks,1,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,initial_backorders,0,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,currency,USD,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,quantity_unit,legacy_continuous_item,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,capacity_unit,legacy_volume,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,time_unit,week,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+legacy,CONFIG,capacity_rounding,sequential_float_in_sku_order_then_round_2,see data_contract.md,E,configs/legacy.json,explicit configuration,experimental_assumption
+custom,SYN_A,purchase_cost,4,USD/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,selling_price_reference,7,USD/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,holding_cost,0.025,USD/item/week,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,backorder_cost,0.8,USD/item/week,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,lost_sales_penalty,0.2,USD/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,fixed_order_cost,13,USD/sku-order,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,minimum_order_quantity,10,item/order,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,order_multiple,6,item/lot,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,lead_time,2,week,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,unit_volume,1,box_slot/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_A,is_divisible,False,boolean,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,purchase_cost,2,USD/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,selling_price_reference,3,USD/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,holding_cost,0.015,USD/item/week,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,backorder_cost,0.5,USD/item/week,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,lost_sales_penalty,0.0,USD/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,fixed_order_cost,8,USD/sku-order,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,minimum_order_quantity,4,item/order,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,order_multiple,4,item/lot,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,lead_time,1,week,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,unit_volume,2,box_slot/item,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,SYN_B,is_divisible,False,boolean,E,phase1/custom_templates/synthetic_products.csv,explicit CSV,synthetic_example
+custom,ALL,purchasing_budget,320,USD/week,E,phase1/custom_templates/synthetic_resources.csv,CSV period 10,synthetic_example
+custom,ALL,purchasing_budget,310,USD/week,E,phase1/custom_templates/synthetic_resources.csv,CSV period 11,synthetic_example
+custom,ALL,warehouse_capacity,125,box_slot,E,phase1/custom_templates/synthetic_resources.csv,CSV period 10,synthetic_example
+custom,ALL,warehouse_capacity,120,box_slot,E,phase1/custom_templates/synthetic_resources.csv,CSV period 11,synthetic_example
+custom,SYN_A,on_hand,18,item,E,phase1/custom_templates/synthetic_inventory.csv,opening balance / sum remaining,synthetic_example
+custom,SYN_A,backorders,0,item,E,phase1/custom_templates/synthetic_inventory.csv,opening balance / sum remaining,synthetic_example
+custom,SYN_A,in_transit,24,item,E,phase1/custom_templates/synthetic_pipeline.csv,opening balance / sum remaining,synthetic_example
+custom,SYN_B,on_hand,0,item,E,phase1/custom_templates/synthetic_inventory.csv,opening balance / sum remaining,synthetic_example
+custom,SYN_B,backorders,3,item,E,phase1/custom_templates/synthetic_inventory.csv,opening balance / sum remaining,synthetic_example
+custom,SYN_B,in_transit,8,item,E,phase1/custom_templates/synthetic_pipeline.csv,opening balance / sum remaining,synthetic_example
+custom,CONFIG,synthetic,True,see data_contract.md,E,configs/custom_example.json,explicit configuration,synthetic_example
+custom,CONFIG,as_of_period,10,see data_contract.md,E,configs/custom_example.json,explicit configuration,synthetic_example
+custom,CONFIG,currency,USD,see data_contract.md,E,configs/custom_example.json,explicit configuration,synthetic_example
+custom,CONFIG,time_unit,week,see data_contract.md,E,configs/custom_example.json,explicit configuration,synthetic_example
+custom,CONFIG,quantity_unit,item,see data_contract.md,E,configs/custom_example.json,explicit configuration,synthetic_example
+custom,CONFIG,capacity_unit,box_slot,see data_contract.md,E,configs/custom_example.json,explicit configuration,synthetic_example
+scenario,ALL,gross_margin,0.15,fraction,E,configs/scenarios.json,gross_margin_0.15_coverage,experimental_assumption
+scenario,ALL,gross_margin,0.25,fraction,E,configs/scenarios.json,gross_margin_0.25_coverage,experimental_assumption
+scenario,ALL,gross_margin,0.35,fraction,E,configs/scenarios.json,gross_margin_0.35_coverage,experimental_assumption
+scenario,ALL,gross_margin,0.45,fraction,E,configs/scenarios.json,gross_margin_0.45_coverage,experimental_assumption
+scenario,ALL,gross_margin,0.15,fraction,E,configs/scenarios.json,gross_margin_0.15_absolute,experimental_assumption
+scenario,ALL,gross_margin,0.25,fraction,E,configs/scenarios.json,gross_margin_0.25_absolute,experimental_assumption
+scenario,ALL,gross_margin,0.35,fraction,E,configs/scenarios.json,gross_margin_0.35_absolute,experimental_assumption
+scenario,ALL,gross_margin,0.45,fraction,E,configs/scenarios.json,gross_margin_0.45_absolute,experimental_assumption
+scenario,ALL,annual_holding_rate,0.1,fraction,E,configs/scenarios.json,annual_holding_rate_0.1_coverage,experimental_assumption
+scenario,ALL,annual_holding_rate,0.2,fraction,E,configs/scenarios.json,annual_holding_rate_0.2_coverage,experimental_assumption
+scenario,ALL,annual_holding_rate,0.25,fraction,E,configs/scenarios.json,annual_holding_rate_0.25_coverage,experimental_assumption
+scenario,ALL,annual_holding_rate,0.35,fraction,E,configs/scenarios.json,annual_holding_rate_0.35_coverage,experimental_assumption
+scenario,ALL,annual_holding_rate,0.5,fraction,E,configs/scenarios.json,annual_holding_rate_0.5_coverage,experimental_assumption
+scenario,ALL,kappa,0.02,fraction,E,configs/scenarios.json,kappa_0.02_coverage,experimental_assumption
+scenario,ALL,kappa,0.05,fraction,E,configs/scenarios.json,kappa_0.05_coverage,experimental_assumption
+scenario,ALL,kappa,0.1,fraction,E,configs/scenarios.json,kappa_0.1_coverage,experimental_assumption
+scenario,ALL,kappa,0.2,fraction,E,configs/scenarios.json,kappa_0.2_coverage,experimental_assumption
+scenario,ALL,kappa,0.4,fraction,E,configs/scenarios.json,kappa_0.4_coverage,experimental_assumption
+scenario,ALL,beta,0.8,fraction,E,configs/scenarios.json,beta_0.8_coverage,experimental_assumption
+scenario,ALL,beta,0.9,fraction,E,configs/scenarios.json,beta_0.9_coverage,experimental_assumption
+scenario,ALL,beta,1.0,fraction,E,configs/scenarios.json,beta_1.0_coverage,experimental_assumption
+scenario,ALL,beta,1.1,fraction,E,configs/scenarios.json,beta_1.1_coverage,experimental_assumption
+scenario,ALL,beta,1.25,fraction,E,configs/scenarios.json,beta_1.25_coverage,experimental_assumption
+scenario,ALL,beta,1.5,fraction,E,configs/scenarios.json,beta_1.5_coverage,experimental_assumption
+scenario,ALL,capacity_weeks,1,week,E,configs/scenarios.json,capacity_weeks_1_coverage,experimental_assumption
+scenario,ALL,capacity_weeks,1.5,week,E,configs/scenarios.json,capacity_weeks_1.5_coverage,experimental_assumption
+scenario,ALL,capacity_weeks,2,week,E,configs/scenarios.json,capacity_weeks_2_coverage,experimental_assumption
+scenario,ALL,capacity_weeks,3,week,E,configs/scenarios.json,capacity_weeks_3_coverage,experimental_assumption
+scenario,ALL,capacity_weeks,4,week,E,configs/scenarios.json,capacity_weeks_4_coverage,experimental_assumption
+scenario,ALL,capacity_weeks,6,week,E,configs/scenarios.json,capacity_weeks_6_coverage,experimental_assumption
+scenario,ALL,lead_time,1,week,E,configs/scenarios.json,lead_time_1_coverage,experimental_assumption
+scenario,ALL,lead_time,2,week,E,configs/scenarios.json,lead_time_2_coverage,experimental_assumption
+scenario,ALL,lead_time,3,week,E,configs/scenarios.json,lead_time_3_coverage,experimental_assumption
+scenario,ALL,moq_ratio,0,fraction,E,configs/scenarios.json,moq_ratio_0_coverage,experimental_assumption
+scenario,ALL,moq_ratio,0.1,fraction,E,configs/scenarios.json,moq_ratio_0.1_coverage,experimental_assumption
+scenario,ALL,moq_ratio,0.25,fraction,E,configs/scenarios.json,moq_ratio_0.25_coverage,experimental_assumption
+scenario,ALL,moq_ratio,0.5,fraction,E,configs/scenarios.json,moq_ratio_0.5_coverage,experimental_assumption
+scenario,ALL,moq_ratio,1.0,fraction,E,configs/scenarios.json,moq_ratio_1.0_coverage,experimental_assumption
+scenario,ALL,order_multiple,1,item/lot,E,configs/scenarios.json,order_multiple_1_coverage,experimental_assumption
+scenario,ALL,order_multiple,6,item/lot,E,configs/scenarios.json,order_multiple_6_coverage,experimental_assumption
+scenario,ALL,order_multiple,12,item/lot,E,configs/scenarios.json,order_multiple_12_coverage,experimental_assumption
+scenario,ALL,order_multiple,24,item/lot,E,configs/scenarios.json,order_multiple_24_coverage,experimental_assumption

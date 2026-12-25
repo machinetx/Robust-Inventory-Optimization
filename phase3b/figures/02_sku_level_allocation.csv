@@ -1,0 +1,13 @@
+﻿sku_id,cv,requested_spending,r1_allocated_spending,r2_allocated_spending,r1_allocated_qty,r2_allocated_qty,r2_reason
+FOODS_2_197,0.2622298524652073,2622.36,400.98,0.0,163,0,marginal_value_rejected_non_positive
+FOODS_3_080,0.1126000571173044,1081.08,165.06,0.0,131,0,marginal_value_rejected_non_positive
+FOODS_3_090,0.1925282413884609,4259.07,650.4599999999999,0.0,586,0,marginal_value_rejected_non_positive
+FOODS_3_252,0.1614751256274804,2839.26,433.71000000000004,0.0,366,0,marginal_value_rejected_non_positive
+FOODS_3_318,0.5841006319750245,760.3499999999999,116.54999999999998,139.85999999999999,105,126,marginal_value_partial_stopped_non_positive
+FOODS_3_541,0.7203967625828298,1089.0,166.5,228.75,222,305,marginal_value_partial_stopped_non_positive
+FOODS_3_555,0.1245987674468307,1237.32,189.0,0.0,150,0,marginal_value_rejected_non_positive
+FOODS_3_586,0.1445388278293498,3069.36,468.72,0.0,372,0,marginal_value_rejected_non_positive
+FOODS_3_587,0.9220377688269448,2196.66,336.65999999999997,585.9,181,315,marginal_value_partial_stopped_non_positive
+FOODS_3_635,0.8257480297312408,981.75,150.0,267.75,200,357,marginal_value_partial_stopped_non_positive
+FOODS_3_714,0.2059766701460635,1681.515,257.14500000000004,0.0,217,0,marginal_value_rejected_non_positive
+FOODS_3_808,0.8482426907675392,881.25,135.0,261.0,180,348,marginal_value_partial_stopped_non_positive

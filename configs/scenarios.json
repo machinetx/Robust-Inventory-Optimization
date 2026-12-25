@@ -1,0 +1,14 @@
+{
+  "mode":"scenario","base":"configs/benchmark.json",
+  "margin_budget_modes":["coverage","absolute"],
+  "factors":{
+    "gross_margin":[0.15,0.25,0.35,0.45],
+    "annual_holding_rate":[0.10,0.20,0.25,0.35,0.50],
+    "kappa":[0.02,0.05,0.10,0.20,0.40],
+    "beta":[0.80,0.90,1.00,1.10,1.25,1.50],
+    "capacity_weeks":[1,1.5,2,3,4,6],
+    "lead_time":[1,2,3],
+    "moq_ratio":[0,0.10,0.25,0.50,1.00],
+    "order_multiple":[1,6,12,24]
+  }
+}

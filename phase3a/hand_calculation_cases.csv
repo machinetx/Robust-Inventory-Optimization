@@ -1,0 +1,64 @@
+﻿case,condition,field,expected,actual,difference,status
+1,"IP=150, R=L=1",estimated_mean,100.0,100.0,0.0,PASS
+1,"IP=150, R=L=1",estimated_std,20.0,20.0,0.0,PASS
+1,"IP=150, R=L=1",mean_protection,200.0,200.0,0.0,PASS
+1,"IP=150, R=L=1",std_protection,28.2842712474619,28.284271247461902,3.552713678800501e-15,PASS
+1,"IP=150, R=L=1",safety_stock,46.52348614706695,46.52348614706693,-1.4210854715202004e-14,PASS
+1,"IP=150, R=L=1",target_inventory,246.52348614706696,246.52348614706693,-2.842170943040401e-14,PASS
+1,"IP=150, R=L=1",raw_order_quantity,96.52348614706695,96.52348614706693,-1.4210854715202004e-14,PASS
+1,"IP=150, R=L=1",proposed_quantity,97.0,97.0,0.0,PASS
+2,"K=50, mu=100, h=1",economic_order_quantity,100.0,100.0,0.0,PASS
+2,"K=50, mu=100, h=1",proposed_quantity,100.0,100.0,0.0,PASS
+3,IP=600,B1_raw,0.0,0.0,0.0,PASS
+3,IP=600,B1_triggered,0.0,0.0,0.0,PASS
+3,IP=600,B2_raw,0.0,0.0,0.0,PASS
+3,IP=600,B2_triggered,0.0,0.0,0.0,PASS
+3,IP=600,B1_legal_multi,0.0,0.0,0.0,PASS
+3,IP=500,B1_raw,500.0,500.0,0.0,PASS
+3,IP=500,B1_triggered,1.0,1.0,0.0,PASS
+3,IP=500,B2_raw,500.0,500.0,0.0,PASS
+3,IP=500,B2_triggered,1.0,1.0,0.0,PASS
+3,IP=500,B1_legal_multi,500.0,500.0,0.0,PASS
+3,IP=450,B1_raw,500.0,500.0,0.0,PASS
+3,IP=450,B1_triggered,1.0,1.0,0.0,PASS
+3,IP=450,B2_raw,550.0,550.0,0.0,PASS
+3,IP=450,B2_triggered,1.0,1.0,0.0,PASS
+3,IP=450,B1_legal_multi,500.0,500.0,0.0,PASS
+3,IP=300,B1_raw,500.0,500.0,0.0,PASS
+3,IP=300,B1_triggered,1.0,1.0,0.0,PASS
+3,IP=300,B2_raw,700.0,700.0,0.0,PASS
+3,IP=300,B2_triggered,1.0,1.0,0.0,PASS
+3,IP=300,B1_legal_multi,500.0,500.0,0.0,PASS
+3,IP=100,B1_raw,500.0,500.0,0.0,PASS
+3,IP=100,B1_triggered,1.0,1.0,0.0,PASS
+3,IP=100,B2_raw,900.0,900.0,0.0,PASS
+3,IP=100,B2_triggered,1.0,1.0,0.0,PASS
+3,IP=100,B1_legal_multi,500.0,500.0,0.0,PASS
+3,IP=0,B1_raw,500.0,500.0,0.0,PASS
+3,IP=0,B1_triggered,1.0,1.0,0.0,PASS
+3,IP=0,B2_raw,1000.0,1000.0,0.0,PASS
+3,IP=0,B2_triggered,1.0,1.0,0.0,PASS
+3,IP=0,B1_legal_multi,1000.0,1000.0,0.0,PASS
+3,IP=-100,B1_raw,500.0,500.0,0.0,PASS
+3,IP=-100,B1_triggered,1.0,1.0,0.0,PASS
+3,IP=-100,B2_raw,1100.0,1100.0,0.0,PASS
+3,IP=-100,B2_triggered,1.0,1.0,0.0,PASS
+3,IP=-100,B1_legal_multi,1000.0,1000.0,0.0,PASS
+4,alpha=0.90,rank,9.0,9.0,0.0,PASS
+4,alpha=0.90,nearest_rank,160.0,160.0,0.0,PASS
+5,"raw=13, MOQ=10, multiple=6",legal_quantity,18.0,18.0,0.0,PASS
+6,"raw=5, MOQ=20, multiple=5",legal_quantity,20.0,20.0,0.0,PASS
+7,"raw=0, MOQ=20, multiple=5",legal_quantity,0.0,0.0,0.0,PASS
+8,"24 x 100, P=2",B0_target,200.0,200.0,0.0,PASS
+8,"24 x 100, P=2",B3_target,200.0,200.0,0.0,PASS
+9,"OH=0, IT=20+15, BO=10",position,25.0,25.0,0.0,PASS
+9,"OH=0, IT=20+15, BO=10",raw_order,175.0,175.0,0.0,PASS
+10,one interior spike of 120,mean,5.0,5.0,0.0,PASS
+10,one interior spike of 120,sd,24.49489742783178,24.49489742783178,0.0,PASS
+10,one interior spike of 120,normal,66.9794010578779,66.97940105787787,-2.842170943040401e-14,PASS
+10,one interior spike of 120,sample_size,23.0,23.0,0.0,PASS
+10,one interior spike of 120,distinct,2.0,2.0,0.0,PASS
+10,one interior spike of 120,rank,22.0,22.0,0.0,PASS
+10,one interior spike of 120,empirical,120.0,120.0,0.0,PASS
+10,one interior spike of 120,tail,0.0,0.0,0.0,PASS
+10,one interior spike of 120,B3_raw,90.0,90.0,0.0,PASS

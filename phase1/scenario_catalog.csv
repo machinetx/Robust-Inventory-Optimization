@@ -1,0 +1,43 @@
+﻿scenario_id,factor,value,base_value,mode,evidence_level,source,reference_spend,budget,effective_beta,capacity,feasible_lot_count,opening_feasible,issue,structural_shortfall
+gross_margin_0.15_coverage,gross_margin,0.15,0.25,coverage,E,configs/scenarios.json,3575.2770833333334,3932.8047916667,1.1000000000000094,7788.5,12,True,,False
+gross_margin_0.25_coverage,gross_margin,0.25,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+gross_margin_0.35_coverage,gross_margin,0.35,0.25,coverage,E,configs/scenarios.json,2734.0354166666666,3007.4389583333,1.0999999999999879,7788.5,12,True,,False
+gross_margin_0.45_coverage,gross_margin,0.45,0.25,coverage,E,configs/scenarios.json,2313.414583333333,2544.7560416667,1.1000000000000145,7788.5,12,True,,False
+gross_margin_0.15_absolute,gross_margin,0.15,0.25,absolute,E,configs/scenarios.json,3575.2770833333334,3470.121875,0.9705882352941175,7788.5,12,True,,True
+gross_margin_0.25_absolute,gross_margin,0.25,0.25,absolute,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+gross_margin_0.35_absolute,gross_margin,0.35,0.25,absolute,E,configs/scenarios.json,2734.0354166666666,3470.121875,1.2692307692307692,7788.5,12,True,,False
+gross_margin_0.45_absolute,gross_margin,0.45,0.25,absolute,E,configs/scenarios.json,2313.414583333333,3470.121875,1.5,7788.5,12,True,,False
+annual_holding_rate_0.1_coverage,annual_holding_rate,0.1,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+annual_holding_rate_0.2_coverage,annual_holding_rate,0.2,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+annual_holding_rate_0.25_coverage,annual_holding_rate,0.25,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+annual_holding_rate_0.35_coverage,annual_holding_rate,0.35,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+annual_holding_rate_0.5_coverage,annual_holding_rate,0.5,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+kappa_0.02_coverage,kappa,0.02,0.1,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+kappa_0.05_coverage,kappa,0.05,0.1,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+kappa_0.1_coverage,kappa,0.1,0.1,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+kappa_0.2_coverage,kappa,0.2,0.1,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+kappa_0.4_coverage,kappa,0.4,0.1,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+beta_0.8_coverage,beta,0.8,1.1,coverage,E,configs/scenarios.json,3154.65625,2523.725,0.7999999999999999,7788.5,12,True,,True
+beta_0.9_coverage,beta,0.9,1.1,coverage,E,configs/scenarios.json,3154.65625,2839.190625,0.9,7788.5,12,True,,True
+beta_1.0_coverage,beta,1.0,1.1,coverage,E,configs/scenarios.json,3154.65625,3154.65625,1.0,7788.5,12,True,,False
+beta_1.1_coverage,beta,1.1,1.1,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+beta_1.25_coverage,beta,1.25,1.1,coverage,E,configs/scenarios.json,3154.65625,3943.3203125,1.25,7788.5,12,True,,False
+beta_1.5_coverage,beta,1.5,1.1,coverage,E,configs/scenarios.json,3154.65625,4731.984375,1.5,7788.5,12,True,,False
+capacity_weeks_1_coverage,capacity_weeks,1.0,3.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,2596.1666666666665,12,False,初始收货不可行，现货 2602.0 + 当期到货 2602.0 > 仓容 2596.1666666666665，差 2607.8333333333335,False
+capacity_weeks_1.5_coverage,capacity_weeks,1.5,3.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,3894.25,12,False,初始收货不可行，现货 2602.0 + 当期到货 2602.0 > 仓容 3894.25，差 1309.75,False
+capacity_weeks_2_coverage,capacity_weeks,2.0,3.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,5192.333333333333,12,False,初始收货不可行，现货 2602.0 + 当期到货 2602.0 > 仓容 5192.333333333333，差 11.66666666666697,False
+capacity_weeks_3_coverage,capacity_weeks,3.0,3.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+capacity_weeks_4_coverage,capacity_weeks,4.0,3.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,10384.666666666666,12,True,,False
+capacity_weeks_6_coverage,capacity_weeks,6.0,3.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,15577.0,12,True,,False
+lead_time_1_coverage,lead_time,1.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+lead_time_2_coverage,lead_time,2.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+lead_time_3_coverage,lead_time,3.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+moq_ratio_0_coverage,moq_ratio,0.0,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+moq_ratio_0.1_coverage,moq_ratio,0.1,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+moq_ratio_0.25_coverage,moq_ratio,0.25,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+moq_ratio_0.5_coverage,moq_ratio,0.5,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+moq_ratio_1.0_coverage,moq_ratio,1.0,0.25,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+order_multiple_1_coverage,order_multiple,1.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+order_multiple_6_coverage,order_multiple,6.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+order_multiple_12_coverage,order_multiple,12.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False
+order_multiple_24_coverage,order_multiple,24.0,1.0,coverage,E,configs/scenarios.json,3154.65625,3470.121875,1.0999999999999999,7788.5,12,True,,False

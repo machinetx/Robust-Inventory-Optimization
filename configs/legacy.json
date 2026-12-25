@@ -1,0 +1,9 @@
+{
+  "mode":"legacy","purpose":"regression_only","weekly":"m5_subset_weekly.csv","snapshot":"model_input_data.json",
+  "purchase_ratio":0.6,"fixed_order_cost":40,"weekly_holding":0.03,"backorder_ratio":1.8,
+  "moq_ratio":0.5,"lead_cycle":[1,2],"volume_cycle":[1,1.5,2],"beta":0.90,
+  "capacity_weeks":0.85,"radius_floor":0.25,"opening_weeks":1,"pipeline":0,"initial_backorders":0,
+  "currency":"USD","quantity_unit":"legacy_continuous_item","capacity_unit":"legacy_volume","time_unit":"week",
+  "capacity_rounding":"sequential_float_in_sku_order_then_round_2",
+  "phase0_selection":{"reference":"phase0/leakage_audit.md","removed":["FOODS_3_741"],"added":["FOODS_3_635"]}
+}

@@ -1,0 +1,54 @@
+﻿case_id,description,check,expected,actual,abs_error,tolerance,status
+1,Continuous proportional 2/3 split,R1_A_qty,2666.6666666666665,2666.6666666666665,0.0,1e-09,PASS
+1,Continuous proportional 2/3 split,R1_B_qty,2000.0,2000.0,0.0,1e-09,PASS
+1,Continuous proportional 2/3 split,R1_C_qty,3333.3333333333335,3333.333333333333,4.547473508864641e-13,1e-09,PASS
+1,Continuous proportional 2/3 split,R1_scaling_ratio,0.6666666666666666,0.6666666666666666,0.0,1e-09,PASS
+1,Continuous proportional 2/3 split,R1_total_spend,8000.0,8000.0,0.0,1e-09,PASS
+2,Ample budget pass-through,R1_A_qty,25.0,25.0,0.0,0.0,PASS
+2,Ample budget pass-through,R1_B_qty,15.0,15.0,0.0,0.0,PASS
+2,Ample budget pass-through,R2_A_qty,25.0,25.0,0.0,0.0,PASS
+2,Ample budget pass-through,R2_B_qty,15.0,15.0,0.0,0.0,PASS
+3,MOQ=10 pack=6 min lot 12 blocked by budget 100,R1_blocked_qty,0.0,0.0,0.0,0.0,PASS
+3,MOQ=10 pack=6 min lot 12 blocked by budget 100,R2_blocked_qty,0.0,0.0,0.0,0.0,PASS
+3,MOQ=10 pack=6 min lot 12 exact budget 120,R1_exact_qty,12.0,12.0,0.0,0.0,PASS
+3,MOQ=10 pack=6 min lot 12 exact budget 120,R2_exact_qty,12.0,12.0,0.0,0.0,PASS
+4,Higher margin A beats B under R2,R2_A_qty,50.0,50.0,0.0,0.0,PASS
+4,Higher margin A beats B under R2,R2_B_qty,0.0,0.0,0.0,0.0,PASS
+4,Higher margin A beats B under R2,R2_A_score,1.5,1.5,0.0,1e-09,PASS
+5,Imminent stockout B beats ample-stock A under R2,R2_A_qty,0.0,0.0,0.0,0.0,PASS
+5,Imminent stockout B beats ample-stock A under R2,R2_B_qty,50.0,50.0,0.0,0.0,PASS
+6,Fixed cost charged once only,V_20_minus_V_0,60.0,60.0,0.0,1e-09,PASS
+6,Fixed cost charged once only,V_21_minus_V_20,5.0,5.0,0.0,1e-09,PASS
+6,Fixed cost charged once only,R2_allocated_qty,50.0,50.0,0.0,0.0,PASS
+6,Fixed cost charged once only,R2_net_value,210.0,210.0,0.0,1e-09,PASS
+7,Non-convex fixed-cost activation,A_single_unit_val,-35.0,-35.0,0.0,1e-09,PASS
+7,Non-convex fixed-cost activation,A_batch50_val,210.0,210.0,0.0,1e-09,PASS
+7,Non-convex fixed-cost activation,R2_A_qty,50.0,50.0,0.0,0.0,PASS
+7,Non-convex fixed-cost activation,R2_B_qty,0.0,0.0,0.0,0.0,PASS
+8,Zero purchasing budget,R1_total_qty,0.0,0.0,0.0,0.0,PASS
+8,Zero purchasing budget,R2_total_qty,0.0,0.0,0.0,0.0,PASS
+9,All zero requests,R1_total_qty,0.0,0.0,0.0,0.0,PASS
+9,All zero requests,R1_total_spend,0.0,0.0,0.0,1e-09,PASS
+9,All zero requests,R2_total_qty,0.0,0.0,0.0,0.0,PASS
+9,All zero requests,R2_total_spend,0.0,0.0,0.0,1e-09,PASS
+10,B1 EOQ > budget Strict vs Flexible,R1_strict_qty,0.0,0.0,0.0,0.0,PASS
+10,B1 EOQ > budget Strict vs Flexible,R1_flexible_qty,50.0,50.0,0.0,0.0,PASS
+10,B1 EOQ > budget Strict vs Flexible,R2_strict_qty,0.0,0.0,0.0,0.0,PASS
+10,B1 EOQ > budget Strict vs Flexible,R2_flexible_qty,50.0,50.0,0.0,0.0,PASS
+11,"Multi-arrival-period capacity (current free=0, future free=100 each wave)",R1_A_qty,100.0,100.0,0.0,0.0,PASS
+11,"Multi-arrival-period capacity (current free=0, future free=100 each wave)",R1_B_qty,100.0,100.0,0.0,0.0,PASS
+11,"Multi-arrival-period capacity (current free=0, future free=100 each wave)",R2_A_qty,100.0,100.0,0.0,0.0,PASS
+11,"Multi-arrival-period capacity (current free=0, future free=100 each wave)",R2_B_qty,100.0,100.0,0.0,0.0,PASS
+12,Deferred pipeline occupies t+1 capacity (free=20),R1_total_vol,20.0,20.0,0.0,1e-09,PASS
+12,Deferred pipeline occupies t+1 capacity (free=20),R2_total_vol,20.0,20.0,0.0,1e-09,PASS
+12,Deferred pipeline gives A plenty of stock -> R2 funds B=20,R2_B_qty,20.0,20.0,0.0,0.0,PASS
+13,Permutation invariance,R1_max_qty_diff,0.0,0.0,0.0,0.0,PASS
+13,Permutation invariance,R2_max_qty_diff,0.0,0.0,0.0,0.0,PASS
+14,Future sales & price shock invariance (Period 200 B2),R1_max_qty_diff,0.0,0.0,0.0,0.0,PASS
+14,Future sales & price shock invariance (Period 200 B2),R2_max_qty_diff,0.0,0.0,0.0,0.0,PASS
+15,"Heterogeneous pack (6,10) & volume (1.5,2.5)",R1_pack_ok,0.0,0.0,0.0,0.0,PASS
+15,"Heterogeneous pack (6,10) & volume (1.5,2.5)",R1_budget_ok,1.0,1.0,0.0,0.0,PASS
+15,"Heterogeneous pack (6,10) & volume (1.5,2.5)",R1_cap_ok,1.0,1.0,0.0,0.0,PASS
+15,"Heterogeneous pack (6,10) & volume (1.5,2.5)",R2_pack_ok,0.0,0.0,0.0,0.0,PASS
+15,"Heterogeneous pack (6,10) & volume (1.5,2.5)",R2_budget_ok,1.0,1.0,0.0,0.0,PASS
+15,"Heterogeneous pack (6,10) & volume (1.5,2.5)",R2_cap_ok,1.0,1.0,0.0,0.0,PASS

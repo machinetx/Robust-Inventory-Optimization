@@ -1,0 +1,22 @@
+{
+  "mode":"benchmark", "version":"1.0.0",
+  "paths":{"calendar":"calendar.csv","sales":"sales_train_evaluation.csv","prices":"sell_prices.csv",
+           "fresh_train":"external_data/FreshRetailNet-50K/train.parquet","fresh_eval":"external_data/FreshRetailNet-50K/eval.parquet"},
+  "store":"CA_1",
+  "split":[["training","2011-01-29","2014-11-21",199],
+           ["validation","2014-11-22","2015-05-22",26],
+           ["testing","2015-05-23","2016-05-20",52],
+           ["excluded","2016-05-21","2016-05-22",1]],
+  "selection":{"count":12,"min_history":52,"min_nonzero":52,"min_active":0.5,"min_price":0.8,
+               "method":"total","max_price_age":4,"seed":240,"whitelist":null},
+  "interface_counts":[12,50,100],
+  "window":24,"windows":[8,16,24,52],
+  "currency":"USD","capacity_unit":"standard_slot","quantity_unit":"item","time_unit":"week",
+  "gross_margin":0.25,"annual_holding_rate":0.25,
+  "fixed_mode":"normalized_fixed_cost","kappa":0.10,"fixed_currency_amount":40,
+  "extra_loss_factor":0,"backorder_cost":0.25,
+  "moq_mode":"ratio","moq_ratio":0.25,"fixed_moq":1,"order_multiple":1,
+  "lead_time":1,"unit_volume":1,"sku_overrides":{},
+  "beta":1.10,"capacity_weeks":3,"budget_mode":"coverage",
+  "initialization":{"mode":"warm","on_hand_weeks":1,"pipeline_weeks_per_order":1}
+}

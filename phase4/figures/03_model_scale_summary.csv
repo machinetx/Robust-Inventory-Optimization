@@ -1,0 +1,7 @@
+﻿model,binary_vars,other_vars,total_vars,constrs
+"B4 Det. MILP
+(LS / BO)",96,296,392,287
+"B5 Robust MILP
+(Lost Sales)",96,836,932,827
+"B5 Robust MILP
+(Backorder)",96,920,1016,911

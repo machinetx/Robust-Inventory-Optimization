@@ -1,0 +1,217 @@
+"""Non-writing upstream regression and protected file integrity checks for Phase 7."""
+
+from __future__ import annotations
+
+import io
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import pandas as pd
+
+from phase2.delivery import verify_delivery as verify_phase2
+from phase3a.delivery import verify_package as verify_phase3a
+from phase3b.delivery import verify_package as verify_phase3b
+from phase3c.delivery import verify_package as verify_phase3c
+from phase4.delivery import verify_package as verify_phase4
+from phase5.delivery import verify_package as verify_phase5
+from phase6.delivery import verify_package as verify_phase6
+from src.io import digest, read_json, save
+from tests import (
+    test_phase1,
+    test_phase2,
+    test_phase3a,
+    test_phase3b,
+    test_phase3c,
+    test_phase4,
+    test_phase5,
+    test_phase6,
+    test_phase7,
+)
+
+OUT = Path(__file__).resolve().parent
+ROOT = OUT.parent
+LEGACY = "tests.test_phase1.Foundation.test_legacy"
+
+
+def integrity() -> tuple[int, str]:
+    """Verify all upstream protected hashes (original + Phase 0/1/2/3A/3B/3C/4/5/6) read-only."""
+    verify_phase2()
+    verify_phase3a()
+    verify_phase3b()
+    verify_phase3c()
+    verify_phase4()
+    verify_phase5()
+    verify_phase6()
+
+    records = []
+    seen: set[str] = set()
+
+    def record(group: str, path: str, expected: str) -> None:
+        if path in seen:
+            return
+        seen.add(path)
+        f = ROOT / path
+        actual = digest(f) if f.is_file() else ""
+        records.append(
+            dict(
+                group=group,
+                path=path,
+                expected=expected,
+                actual=actual,
+                status="PASS" if actual == expected else "FAIL",
+            )
+        )
+
+    for r in pd.read_csv(ROOT / "phase6/integrity.csv").itertuples():
+        record(r.group, r.path, r.expected)
+
+    p6_manifest = ROOT / "phase6/artifact_manifest.csv"
+    for r in pd.read_csv(p6_manifest).itertuples():
+        record("phase6", r.path, r.sha256)
+    p6_anchor = digest(p6_manifest)
+    record("phase6_manifest", "phase6/artifact_manifest.csv", p6_anchor)
+
+    save(pd.DataFrame(records), OUT / "integrity.csv")
+
+    for label in (
+        "phase0",
+        "phase1",
+        "phase2",
+        "phase3a",
+        "phase3b",
+        "phase3c",
+        "phase4",
+        "phase5",
+        "phase6",
+    ):
+        expected_set = {r["path"] for r in records if r["path"].startswith(label + "/")}
+        actual_set = {
+            p.relative_to(ROOT).as_posix()
+            for p in (ROOT / label).rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts
+        }
+        if expected_set != actual_set:
+            raise AssertionError(f"{label} directory file set changed")
+
+    if any(r["status"] != "PASS" for r in records):
+        raise AssertionError("protected file hash mismatch")
+    print(f"Protected files verified: {len(records)}/{len(records)} PASS")
+    return len(records), p6_anchor
+
+
+def guarded_tests() -> list[dict]:
+    """Run Phase 1 (19 allowed, test_legacy BLOCKED) through Phase 7 unit tests."""
+    original = pd.read_csv
+    cfg = read_json(ROOT / "configs/benchmark.json")
+    weekly = original(ROOT / "phase1/time_split_manifest.csv")
+    train = weekly[weekly.split == "training"]
+    week_keys = {str(x).encode() for x in train.wm_yr_wk}
+    allowed = {"store_id", "item_id"} | {f"d_{n + 1}" for n in range(len(train) * 7)}
+    prefix = cfg["store"].encode() + b","
+
+    def training_prices(source, **kwargs):
+        with open(source, "rb") as f:
+            head = next(f)
+            if head.strip() != b"store_id,item_id,wm_yr_wk,sell_price":
+                raise ValueError("price header")
+            block = io.BytesIO()
+            block.write(head)
+            for row in f:
+                if row.startswith(prefix):
+                    start = row.index(b",", len(prefix)) + 1
+                    end = row.index(b",", start)
+                    if row[start:end] in week_keys:
+                        block.write(row)
+            block.seek(0)
+            yield from original(block, **kwargs)
+
+    def guard(source, *args, **kwargs):
+        if isinstance(source, (str, Path)):
+            name = Path(source).name
+            if name in ("m5_subset_weekly.csv", "sales_train_validation.csv"):
+                raise PermissionError(name)
+            if name == cfg["paths"]["prices"]:
+                return training_prices(source, **kwargs)
+            if name == cfg["paths"]["sales"] and set(kwargs.get("usecols", ())) != allowed:
+                raise PermissionError("training columns only")
+        return original(source, *args, **kwargs)
+
+    tmp = tempfile.TemporaryDirectory
+
+    def temporary(*args, **kwargs):
+        kwargs["dir"] = OUT
+        return tmp(*args, **kwargs)
+
+    rows: list[dict] = []
+
+    class Result(unittest.TextTestResult):
+        def addSuccess(self, test):
+            super().addSuccess(test)
+            rows.append(dict(suite=label, test=test.id(), status="PASS", detail=""))
+
+    with (
+        patch.object(pd, "read_csv", guard),
+        patch.object(tempfile, "TemporaryDirectory", temporary),
+    ):
+        for module in (
+            test_phase1,
+            test_phase2,
+            test_phase3a,
+            test_phase3b,
+            test_phase3c,
+            test_phase4,
+            test_phase5,
+            test_phase6,
+            test_phase7,
+        ):
+            label = module.__name__.split("_")[-1]
+            tests = unittest.TestSuite()
+            for group in unittest.defaultTestLoader.loadTestsFromModule(module):
+                for item in group:
+                    if item.id() == LEGACY:
+                        rows.append(
+                            dict(
+                                suite=label,
+                                test=LEGACY,
+                                status="BLOCKED",
+                                detail="按冻结协议排除旧课程封存周表",
+                            )
+                        )
+                    else:
+                        tests.addTest(item)
+            stream = io.StringIO()
+            result = unittest.TextTestRunner(
+                stream=stream, resultclass=Result, verbosity=2
+            ).run(tests)
+            (OUT / f"{label}_unittest.log").write_text(stream.getvalue(), encoding="utf8")
+            print(label, result.testsRun, result.wasSuccessful(), flush=True)
+            for item, reason in result.errors + result.failures + result.skipped:
+                rows.append(dict(suite=label, test=item.id(), status="FAIL", detail=reason))
+
+    save(pd.DataFrame(rows), OUT / "unit_results.csv")
+    if any(r["status"] == "FAIL" for r in rows) or [
+        r["test"] for r in rows if r["status"] == "BLOCKED"
+    ] != [LEGACY]:
+        raise AssertionError("unit test suite failed")
+    for k, n in (
+        ("phase1", 19),
+        ("phase2", 17),
+        ("phase3a", 14),
+        ("phase3b", 15),
+        ("phase3c", 15),
+        ("phase4", 10),
+        ("phase5", 8),
+        ("phase6", 8),
+        ("phase7", 8),
+    ):
+        actual = sum(r["suite"] == k and r["status"] == "PASS" for r in rows)
+        if actual < n:
+            raise AssertionError(f"{k} expected >= {n} PASS, got {actual}")
+    return rows
+
+
+if __name__ == "__main__":
+    guarded_tests()
+    integrity()

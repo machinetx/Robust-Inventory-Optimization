@@ -1,0 +1,3 @@
+﻿sku_id,on_hand,backorders,as_of_period,quantity_unit,in_transit,inventory_position
+SYN_A,18,0,10,item,24,42
+SYN_B,0,3,10,item,8,5

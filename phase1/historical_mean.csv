@@ -1,0 +1,13 @@
+﻿sku_id,store_id,as_of_period,latest_source_period,window_start,window_end,observation_count,historical_mean,quantity_unit,estimation_method
+FOODS_2_197,CA_1,200,199,1,199,199,159.12562814070353,item,all_closed_observed
+FOODS_3_080,CA_1,200,199,1,199,199,150.33165829145727,item,all_closed_observed
+FOODS_3_090,CA_1,200,199,1,199,199,513.2663316582915,item,all_closed_observed
+FOODS_3_252,CA_1,200,199,1,199,199,274.643216080402,item,all_closed_observed
+FOODS_3_318,CA_1,200,199,1,199,199,144.39698492462313,item,all_closed_observed
+FOODS_3_541,CA_1,200,199,1,199,199,164.20603015075378,item,all_closed_observed
+FOODS_3_555,CA_1,200,199,1,199,199,140.79899497487438,item,all_closed_observed
+FOODS_3_586,CA_1,200,199,1,199,199,328.0251256281407,item,all_closed_observed
+FOODS_3_587,CA_1,200,199,1,199,199,189.09547738693468,item,all_closed_observed
+FOODS_3_635,CA_1,200,199,1,199,199,162.59798994974875,item,all_closed_observed
+FOODS_3_714,CA_1,200,199,1,199,199,208.8140703517588,item,all_closed_observed
+FOODS_3_808,CA_1,200,199,1,199,199,212.60301507537687,item,all_closed_observed

@@ -1,0 +1,15 @@
+﻿sku_id,total,nonzero,periods,price_weeks,first_price,last_price,category,history,active_ratio,price_ratio,price_age,selection_period,store_id,reason,eligible,rank,selected,course,phase0_cutoff,training
+FOODS_3_090,102140,158,199,199,1.0,199.0,FOODS,199.0,0.7939698492462312,1.0,1.0,199,CA_1,selected,True,1,True,True,True,True
+FOODS_3_586,65277,199,199,199,1.0,199.0,FOODS,199.0,1.0,1.0,1.0,199,CA_1,selected,True,2,True,True,True,True
+FOODS_3_252,54654,199,199,199,1.0,199.0,FOODS,199.0,1.0,1.0,1.0,199,CA_1,selected,True,3,True,True,True,True
+FOODS_3_808,42308,182,199,199,1.0,199.0,FOODS,199.0,0.914572864321608,1.0,1.0,199,CA_1,selected,True,4,True,True,True,True
+FOODS_3_714,41554,199,199,199,1.0,199.0,FOODS,199.0,1.0,1.0,1.0,199,CA_1,selected,True,5,True,True,True,True
+FOODS_3_120,41455,125,199,147,53.0,199.0,FOODS,147.0,0.628140703517588,0.7386934673366834,1.0,199,CA_1,low_price_coverage|,False,,False,True,True,False
+FOODS_3_587,37630,139,199,199,1.0,199.0,FOODS,199.0,0.6984924623115578,1.0,1.0,199,CA_1,selected,True,6,True,True,True,True
+FOODS_3_541,32677,182,199,199,1.0,199.0,FOODS,199.0,0.914572864321608,1.0,1.0,199,CA_1,selected,True,7,True,True,True,True
+FOODS_3_635,32357,181,199,199,1.0,199.0,FOODS,199.0,0.9095477386934674,1.0,1.0,199,CA_1,selected,True,8,True,False,True,True
+FOODS_2_197,31666,192,199,199,1.0,199.0,FOODS,199.0,0.964824120603015,1.0,1.0,199,CA_1,selected,True,9,True,True,True,True
+FOODS_3_080,29916,199,199,199,1.0,199.0,FOODS,199.0,1.0,1.0,1.0,199,CA_1,selected,True,10,True,True,True,True
+FOODS_3_318,28735,157,199,199,1.0,199.0,FOODS,199.0,0.7889447236180904,1.0,1.0,199,CA_1,selected,True,11,True,False,False,True
+FOODS_3_555,28019,199,199,199,1.0,199.0,FOODS,199.0,1.0,1.0,1.0,199,CA_1,selected,True,12,True,True,True,True
+FOODS_3_741,26232,187,199,199,1.0,199.0,FOODS,199.0,0.9396984924623115,1.0,1.0,199,CA_1,below_cutoff,True,14,False,True,False,False

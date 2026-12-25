@@ -2,3 +2,6 @@ gurobipy
 matplotlib
 numpy
 pandas
+psutil
+pyarrow
+scipy

@@ -1,0 +1,97 @@
+﻿case,field,expected,actual,difference,status
+A 失销,immediate_fulfillment,80,80,0,PASS
+A 失销,lost_sales,20,20,0,PASS
+A 失销,closing_backorders,0,0,0,PASS
+A 失销,realized_sales_revenue,800,800.0,0.0,PASS
+A 失销,realized_gross_margin,240,240.0,0.0,PASS
+A 失销,unrealized_gross_margin,60,60.0,0.0,PASS
+A 失销,economic_profit,240,240.0,0.0,PASS
+A 失销,operating_loss,60,60.0,0.0,PASS
+B 欠货,new_backorders,20,20,0,PASS
+B 欠货,closing_backorders,20,20,0,PASS
+B 欠货,fulfilled_old_backorders,20,20,0,PASS
+B 欠货,immediate_fulfillment,30,30,0,PASS
+B 欠货,new_backorders,10,10,0,PASS
+B 欠货,closing_backorders,10,10,0,PASS
+B 欠货,realized_sales_revenue,500,500.0,0.0,PASS
+B 欠货,micro,0.7857142857142857,0.7857142857142857,0.0,PASS
+C 部分收货,received_quantity,20,20,0,PASS
+C 部分收货,deferred_quantity,30,30,0,PASS
+C 部分收货,closing_pipeline,30,30,0,PASS
+C 部分收货,variable_procurement_cost,0,0.0,0.0,PASS
+C 部分收货,opening_pipeline_value,350,350.0,0.0,PASS
+C 部分收货,opening_on_hand_value,560,560.0,0.0,PASS
+C 重复延期,received,10,10,0,PASS
+C 重复延期,deferred,20,20,0,PASS
+C 重复延期,periods_late,1,1,0,PASS
+C 重复延期,delay_if_deferred,2,2,0,PASS
+C 重复延期,received_quantity,20,20,0,PASS
+C 重复延期,closing_pipeline,0,0,0,PASS
+C 重复延期,closing_on_hand,80,80,0,PASS
+C 重复延期,purchase,0,0.0,0.0,PASS
+D 末期采购,variable_procurement_cost,700,700.0,0.0,PASS
+D 末期采购,closing_pipeline_value,700,700.0,0.0,PASS
+D 末期采购,economic_profit,0,0.0,0.0,PASS
+D 末期采购,terminal,0,0.0,0.0,PASS
+E MOQ 和包装,reject_10,1,1,0,PASS
+E MOQ 和包装,reject_12,0,0,0,PASS
+E MOQ 和包装,reject_18,0,0,0,PASS
+E MOQ 和包装,reject_0,0,0,0,PASS
+E MOQ 和包装,reject_6,1,1,0,PASS
+F 正常消耗,holding_cost,3,3.0,0.0,PASS
+F 正常消耗,economic_profit,9,9.0,0.0,PASS
+G1 交期,receipt_0,0,0,0,PASS
+G1 交期,receipt_1,12,12,0,PASS
+G1 交期,receipt_2,0,0,0,PASS
+G1 交期,receipt_3,0,0,0,PASS
+G2 交期,receipt_0,0,0,0,PASS
+G2 交期,receipt_1,0,0,0,PASS
+G2 交期,receipt_2,12,12,0,PASS
+G2 交期,receipt_3,0,0,0,PASS
+G3 交期,receipt_0,0,0,0,PASS
+G3 交期,receipt_1,0,0,0,PASS
+G3 交期,receipt_2,0,0,0,PASS
+G3 交期,receipt_3,12,12,0,PASS
+H 在途余量,opening_pipeline,12,12,0,PASS
+H 在途余量,received_quantity,8,8,0,PASS
+H 在途余量,closing_pipeline,4,4,0,PASS
+H 在途余量,opening_pipeline,4,4,0,PASS
+H 在途余量,received_quantity,4,4,0,PASS
+H 在途余量,closing_on_hand,12,12,0,PASS
+I FIFO 碎片,order_b_0,1,1,0,PASS
+I FIFO 碎片,order_c_0,0,0,0,PASS
+I FIFO 碎片,B_0,1,1,0,PASS
+I FIFO 碎片,volume_0,4,4.0,0.0,PASS
+I FIFO 碎片,order_b_1,1,1,0,PASS
+I FIFO 碎片,order_c_1,0,0,0,PASS
+I FIFO 碎片,B_1,1,1,0,PASS
+I FIFO 碎片,volume_1,4,4.0,0.0,PASS
+J 预算,rejected,1,1,0,PASS
+K 原子性,pending,0,0,0,PASS
+K 原子性,retry,0,0,0,PASS
+K 原子性,variable_procurement_cost,8,8.0,0.0,PASS
+L 准备,backorder_penalty,8,8.0,0.0,PASS
+L 准备,economic_profit,-8,-8.0,0.0,PASS
+L 准备,opening_reserve,9,9.0,0.0,PASS
+L 准备,ending_reserve,36,36.0,0.0,PASS
+L 准备,terminal_adjusted_economic_profit,-35,-35.0,0.0,PASS
+M 零需求,economic_profit,0,0.0,0.0,PASS
+M 零需求,fixed_order_cost,0,0.0,0.0,PASS
+M 零需求,undefined_micro,1,1,0,PASS
+N 连续量,closing_on_hand,0.25,0.25,0.0,PASS
+N 连续量,closing_pipeline,1.25,1.25,0.0,PASS
+N 连续量,closing_inventory_position,1.5,1.5,0.0,PASS
+N 连续量,received_quantity,1.25,1.25,0.0,PASS
+N 连续量,lost_sales,0.25,0.25,0.0,PASS
+O 终值折减,adjusted,-42,-42.0,0.0,PASS
+P 固定费与额外损失,variable_procurement_cost,7,7.0,0.0,PASS
+P 固定费与额外损失,fixed_order_cost,5,5.0,0.0,PASS
+P 固定费与额外损失,additional_lost_sales_penalty,4,4.0,0.0,PASS
+P 固定费与额外损失,economic_profit,-6,-6.0,0.0,PASS
+P 固定费与额外损失,operating_loss,15,15.0,0.0,PASS
+Q 多期守恒,closing,1,1,0,PASS
+Q 多期守恒,profit,16,16.0,0.0,PASS
+R 揭示时序,before_submit_blocked,1,1,0,PASS
+S 自定义准备,adjusted,-12,-12.0,0.0,PASS
+T 先下单先收,early,3,3,0,PASS
+T 先下单先收,later,1,1,0,PASS

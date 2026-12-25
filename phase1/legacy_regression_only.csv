@@ -1,0 +1,13 @@
+﻿sku_id,category,selling_price_reference,purchase_cost,fixed_order_cost,holding_cost,backorder_cost,lost_sales_penalty,minimum_order_quantity,order_multiple,lead_time,unit_volume,quantity_unit,is_divisible,reference_weekly_demand,on_hand,backorders,in_transit,demand_deviation,currency,capacity_unit,time_unit
+FOODS_3_090,FOODS,1.5708333333333335,0.94,40,0.028,2.83,,132,,1,2.0,legacy_continuous_item,True,264.94,264.94,0,0,568.06,USD,legacy_volume,week
+FOODS_3_586,FOODS,1.68,1.01,40,0.03,3.02,,127,,2,1.5,legacy_continuous_item,True,254.88,254.88,0,0,84.12,USD,legacy_volume,week
+FOODS_3_252,FOODS,1.58,0.95,40,0.028,2.84,,114,,1,1.5,legacy_continuous_item,True,228.81,228.81,0,0,65.19,USD,legacy_volume,week
+FOODS_3_120,FOODS,4.98,2.99,40,0.09,8.96,,105,,2,1.0,legacy_continuous_item,True,210.62,210.62,0,0,180.38,USD,legacy_volume,week
+FOODS_3_714,FOODS,1.58,0.95,40,0.028,2.84,,70,,2,1.0,legacy_continuous_item,True,139.25,139.25,0,0,120.75,USD,legacy_volume,week
+FOODS_3_587,FOODS,2.48,1.49,40,0.045,4.46,,85,,1,2.0,legacy_continuous_item,True,170.19,170.19,0,0,47.81,USD,legacy_volume,week
+FOODS_3_808,FOODS,1.0,0.6,40,0.018,1.8,,9,,2,2.0,legacy_continuous_item,True,18.62,18.62,0,0,41.38,USD,legacy_volume,week
+FOODS_2_197,FOODS,3.42,2.05,40,0.061,6.16,,54,,1,1.0,legacy_continuous_item,True,108.88,108.88,0,0,28.12,USD,legacy_volume,week
+FOODS_3_080,FOODS,1.68,1.01,40,0.03,3.02,,60,,2,1.5,legacy_continuous_item,True,119.81,119.81,0,0,29.95,USD,legacy_volume,week
+FOODS_3_555,FOODS,1.68,1.01,40,0.03,3.02,,59,,1,1.0,legacy_continuous_item,True,117.94,117.94,0,0,42.06,USD,legacy_volume,week
+FOODS_3_541,FOODS,1.0,0.6,40,0.018,1.8,,5,,2,2.0,legacy_continuous_item,True,10.88,10.88,0,0,21.12,USD,legacy_volume,week
+FOODS_3_741,FOODS,1.3500000000000003,0.81,40,0.024,2.43,,42,,1,1.5,legacy_continuous_item,True,83.0,83.0,0,0,36.0,USD,legacy_volume,week

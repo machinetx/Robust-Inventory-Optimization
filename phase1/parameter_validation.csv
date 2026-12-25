@@ -1,0 +1,46 @@
+﻿mode,check,result,classification,detail
+legacy,currency,PASS,ok,USD
+legacy,capacity_unit,PASS,ok,legacy_volume
+legacy,time_unit,PASS,ok,week
+legacy,quantity,PASS,ok,legacy_continuous_item
+legacy,price_above_cost,PASS,ok,正单位毛利
+legacy,cost_fields,WARN,historical_issue,历史无失销成本
+legacy,annual_rate,WARN,historical_issue,实际舍入后简单年化均值 1.549301
+legacy,order_multiple,WARN,historical_issue,历史无倍数
+legacy,lead_time,PASS,ok,整周期
+legacy,single_lot_fits,PASS,ok,超限 
+legacy,at_least_one_order,PASS,ok,最少可单独采购 12 种
+legacy,coverage,WARN,historical_issue,最低预算 2058.96 / 参考需要 2287.7278
+legacy,nonzero_reference,PASS,ok,零均值对应比例留空
+legacy,opening_nonnegative,PASS,ok,非负库存和欠交
+legacy,opening_capacity,WARN,historical_issue,2535.7+0 / 2155.35
+benchmark,currency,PASS,ok,USD
+benchmark,capacity_unit,PASS,ok,standard_slot
+benchmark,time_unit,PASS,ok,week
+benchmark,quantity,PASS,ok,item
+benchmark,price_above_cost,PASS,ok,正单位毛利
+benchmark,cost_fields,PASS,ok,检查全部单价及费用
+benchmark,annual_rate,PASS,ok,年率除以52
+benchmark,order_multiple,PASS,ok,向上对齐包装 0 项
+benchmark,lead_time,PASS,ok,整周期
+benchmark,single_lot_fits,PASS,ok,超限 
+benchmark,at_least_one_order,PASS,ok,最少可单独采购 12 种
+benchmark,coverage,PASS,ok,最低预算 3470.121875 / 参考需要 3154.65625
+benchmark,nonzero_reference,PASS,ok,零均值对应比例留空
+benchmark,opening_nonnegative,PASS,ok,非负库存和欠交
+benchmark,pipeline_dates,PASS,ok,下单期 < t <= 到货期
+benchmark,opening_capacity,PASS,ok,2602.0+2602.0 / 7788.5
+custom_synthetic,currency,PASS,ok,USD
+custom_synthetic,capacity_unit,PASS,ok,box_slot
+custom_synthetic,time_unit,PASS,ok,week
+custom_synthetic,quantity,PASS,ok,item
+custom_synthetic,price_above_cost,PASS,ok,正单位毛利
+custom_synthetic,cost_fields,PASS,ok,检查全部单价及费用
+custom_synthetic,weekly_input,PASS,ok,直接提供周费
+custom_synthetic,order_multiple,PASS,ok,向上对齐包装 1 项
+custom_synthetic,lead_time,PASS,ok,整周期
+custom_synthetic,single_lot_fits,PASS,ok,超限 
+custom_synthetic,at_least_one_order,PASS,ok,最少可单独采购 2 种
+custom_synthetic,opening_nonnegative,PASS,ok,非负库存和欠交
+custom_synthetic,pipeline_dates,PASS,ok,下单期 < t <= 到货期
+custom_synthetic,opening_capacity,PASS,ok,18.0+28.0 / 125

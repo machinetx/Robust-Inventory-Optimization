@@ -1,0 +1,3 @@
+sku_id,category,purchase_cost,selling_price_reference,holding_cost,backorder_cost,lost_sales_penalty,fixed_order_cost,minimum_order_quantity,order_multiple,lead_time,unit_volume,quantity_unit,is_divisible,currency,capacity_unit,time_unit
+SYN_A,demo,4,7,0.025,0.80,0.2,13,10,6,2,1,item,False,USD,box_slot,week
+SYN_B,demo,2,3,0.015,0.50,0,8,4,4,1,2,item,False,USD,box_slot,week

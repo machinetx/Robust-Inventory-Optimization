@@ -1,0 +1,6 @@
+{
+  "mode":"custom","synthetic":true,"store":"SYNTH_DEMO","as_of_period":10,
+  "currency":"USD","time_unit":"week","quantity_unit":"item","capacity_unit":"box_slot",
+  "products":"phase1/custom_templates/synthetic_products.csv","resources":"phase1/custom_templates/synthetic_resources.csv",
+  "inventory":"phase1/custom_templates/synthetic_inventory.csv","pipeline":"phase1/custom_templates/synthetic_pipeline.csv"
+}

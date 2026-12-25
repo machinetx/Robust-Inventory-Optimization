@@ -39,3 +39,18 @@ kaggle.json
 /results/order_plan.csv
 /results/sku_priority.csv
 /results-reproduced/
+
+# External raw datasets & third-party clones (exceed GitHub 100 MB limit / non-redistributable)
+/external_data/
+
+# Phase 0 isolated raw/derived data copies & local matplotlib font caches
+/phase0/baseline_results/isolated/
+/phase0/baseline_results/frozen/isolated/
+/phase0/baseline_results/mpl/
+/phase0/baseline_results/frozen/mpl/
+/phase0/baseline_results/results/backtest_detail.csv
+/phase0/baseline_results/results/order_plan.csv
+/phase0/baseline_results/results/sku_priority.csv
+/phase0/baseline_results/frozen/results/backtest_detail.csv
+/phase0/baseline_results/frozen/results/order_plan.csv
+/phase0/baseline_results/frozen/results/sku_priority.csv

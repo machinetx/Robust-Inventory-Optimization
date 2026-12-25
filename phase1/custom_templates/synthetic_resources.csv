@@ -1,0 +1,3 @@
+period_id,purchasing_budget,warehouse_capacity,currency,capacity_unit,time_unit
+10,320,125,USD,box_slot,week
+11,310,120,USD,box_slot,week

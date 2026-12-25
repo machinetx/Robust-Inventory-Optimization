@@ -1,0 +1,4 @@
+order_id,sku_id,order_period,arrival_period,order_quantity,remaining_quantity,quantity_unit
+SYN_001,SYN_A,8,10,18,12,item
+SYN_002,SYN_A,9,11,12,12,item
+SYN_003,SYN_B,9,10,8,8,item

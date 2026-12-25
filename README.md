@@ -1,101 +1,153 @@
-# Robust Inventory Optimization
+# Multi-SKU Inventory Optimization under Demand Uncertainty
 
-This project studies weekly replenishment for 12 SKUs at one Walmart store over 24 weeks. It compares a deterministic mixed-integer linear program (MILP) with a budgeted robust formulation that protects against upward demand deviations. Gurobi solves both formulations. The study evaluates fixed order plans using historical sales and two constructed stress scenarios, then examines how the uncertainty budget and procurement limits affect cost, shortages, and resource utilization.
+### Robust Optimization, Parallel Lagrangian Decomposition & Managerial Resource Pricing
 
-## Project structure
+[![Version](https://img.shields.io/badge/Version-v9.0.0--final-navy.svg)](phase9/project_final_seal.json)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
+[![Gurobi 13.0](https://img.shields.io/badge/Solver-Gurobi%2013.0-red.svg)](https://www.gurobi.com/)
+[![Tests](https://img.shields.io/badge/Tests-130%20PASS%20%7C%200%20FAIL-brightgreen.svg)](#5-verification--reproducibility)
+[![Audit](https://img.shields.io/badge/Audit-Zero%20Violations%20%7C%20SHA--256%20Verified-teal.svg)](#5-verification--reproducibility)
 
-| Path | Role |
-| --- | --- |
-| `数据.py` | Builds the weekly M5 subset and model inputs |
-| `models.py` | Validates inputs, solves the MILPs and fixed-binary LPs, and checks dual solutions |
-| `experiments.py` | Runs the uncertainty-budget sweep, backtests, and sensitivity analyses |
-| `plots.py` | Generates study figures from experiment outputs |
-| `results/` | Archived experiment summaries, diagnostics, and figures |
-| `requirements.txt` | Python dependencies |
+> **Executive Summary**: An end-to-end, fully auditable Operations Research & Supply Chain Optimization framework investigating **Decision Quality (RQ1)**, **Large-Scale Parallel Decomposition from 12 to 1,000 SKUs (RQ2)**, and **Managerial Resource Pricing & Supplier Negotiation Valuation (RQ3)** under shared weekly purchasing budgets, hard FIFO warehouse capacity, fixed ordering costs, MOQs, and non-stationary retail demand. Evaluated on **Walmart M5 (`CA_1`, 12 SKUs)** with strict temporal anti-leakage (`199` training → `26` validation → **one-shot sealed `52`-week out-of-time testing**) and calibrated synthetic scalability benchmarks up to **1,000 SKUs**.
+>
+> **Full Reports**: [Final Research Report (ZH)](phase9/FINAL_RESEARCH_REPORT.md) · [Reproducibility Guide (EN)](phase9/REPRODUCIBILITY_GUIDE.md) · [Chinese Summary (中文概览)](#中文项目概览)
 
-## Data and assumptions
+---
 
-Get the files from [Kaggle's M5 Forecasting – Accuracy data page](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) after accepting the [competition rules](https://www.kaggle.com/competitions/m5-forecasting-accuracy/rules). Place `sales_train_validation.csv`, `calendar.csv`, and `sell_prices.csv` beside `数据.py`. Those are the only three downloads needed by the preparation script.
+## 1. Transparent Data & Modeling Disclaimer
 
-The script selects 12 high-volume SKUs from store `CA_1`, aggregates actual daily unit sales by week, and joins M5 selling prices. The first 16 weeks of the 24-week sample calibrate nominal demand and upward deviations. Historical backtests score weeks 17–24, alongside two constructed stress scenarios. The SKU selection uses volume over the source sales history.
+- **Observed Demand vs. Uncensored Demand**: Weekly demand and selling prices are aggregated from public Walmart M5 competition files (`sales_train_evaluation.csv`, `sell_prices.csv`, `calendar.csv`). M5 sales are censored observations, not uncensored latent demand.
+- **Research Assumptions (E-Level Parameters) vs. Proprietary Walmart Financials**: Gross margin (`25%`), annual holding rate (`25%`), normalized fixed ordering cost ($K_i = 0.10 c_i \bar{d}_i$), backorder delay fee (`$0.25/unit-week`), weekly budget (`$3,470.12`, 110% reference coverage), and warehouse capacity (`7,788.5` slots, 3-week coverage) are **transparent experimental assumptions frozen at the end of Training (`Period 199`)**—not internal Walmart financial parameters. Enterprise CSV adapters ([`configs/custom_example.json`](configs/custom_example.json)) are provided for real-world deployment.
+- **Strict Out-of-Time Discipline**: All policy design, $(\Gamma, \kappa)$ selection, decomposition tuning, and economic experiments were performed strictly on Validation (`Periods 200–225`). The 52-week Testing split (`Periods 226–277`, `2015-05-23` to `2016-05-20`) was unsealed **once, read-only** in Phase 9 with zero post-hoc tuning.
+- **No Raw Competition Data Redistributed**: Official Kaggle M5 CSVs and external datasets are excluded from Git via `.gitignore`. See [Quick Start & Data Setup](#4-quick-start--data-setup) to reproduce from raw inputs.
 
-Historical sales and selling prices come from M5. Procurement, holding, fixed-order, and shortage costs are experimental assumptions. The script also constructs minimum order quantities, lead times, unit volumes, warehouse capacity, and procurement limits. Costs and trade-offs are measured under these assumptions.
+---
 
-Redistribution permission could not be confirmed for the competition data and derived files with detailed inputs. The repository omits the original CSVs, `m5_subset_weekly.csv`, `model_input_data.json`, and the detailed backtest, order-plan, and SKU-scoring CSVs. The scripts generate those files locally.
+## 2. Four-Layer System Architecture
 
-## Run locally
+```text
+├── configs/                        # Frozen benchmark, scenario & enterprise custom schemas
+├── src/
+│   ├── simulation/                 # Layer 1: Discrete-event Engine, FIFO hard-capacity receiving,
+│   │                               #          dual-path accounting & 24-invariant independent Audit
+│   ├── policies/ & allocation/     # Layer 2: Classical baselines (B0-B3) + R1/R2 resource allocators
+│   ├── dp/                         #          Exact O(T^2) Wagner-Whitin DP verification oracle
+│   ├── optimization/               # Layer 3: Deterministic MILP (B4) & Bertsimas-Sim Robust MILP (B5)
+│   ├── robust_analysis/            #          Offline Oracle (B6), Conservatism Gap adversarial MILP
+│   ├── decomposition/              #          Serial SKU-level Lagrangian Relaxation + Polyak + Recovery
+│   ├── parallel_decomposition/     #          Persistent multiprocessing pool (spawn-safe) + 12-1,000 SKU scale
+│   ├── decision_analysis/          # Layer 4: Shadow price vs FD, MOQ/Lead-Time breakeven, Cost-Service frontier
+│   └── final_evaluation/           #          One-shot read-only 52-week Testing unseal & evaluation suite
+├── phase0/ ... phase9/             # Versioned reports, CSV datasets, SVG/PNG figures & SHA-256 manifests
+├── tests/                          # 130 automated tests (Phase 1-9) + strict anti-leakage guards
+└── results/ & legacy scripts       # Archived v1 prototype (数据.py, models.py, experiments.py, plots.py)
+```
 
-Use Python 3 and a valid Gurobi license that supports the model size. Installing `gurobipy` supplies the Python interface. Configure the license separately using [Gurobi's licensing resources](https://www.gurobi.com/solutions/licensing/).
+---
 
-Run these commands from the repository root in a fresh checkout after placing the three M5 inputs there. The preparation step writes `m5_subset_weekly.csv` and `model_input_data.json` in the current directory and replaces those files if they already exist. The output option writes the new experiment files to `results-reproduced/` so the archived figures and tables remain available for comparison.
+## 3. Core Empirical Results
+
+### 3.1 RQ1 — 52-Week Out-of-Time Testing Leaderboard (`CA_1`, Periods `226–277`, Zero Tuning)
+
+Testing demand averaged `1,805.7 units/wk` (`-3.9%` vs. Validation) with **`+32.4%` higher weekly volatility** (`std = 385.2` vs. `290.9`, range `1,121–2,766`). All 20 policies passed Phase 2 `Engine` auditing with **zero balance, budget, capacity, or accounting violations**.
+
+| Fulfillment Mode | Policy | 52w Economic Profit | % of B6 Oracle | Micro Fill Rate | Fixed Order Cost | FIFO Deferral Rate | Notes |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Lost Sales** | `B6_Oracle` *(Offline Upper Bound)* | **$37,472.92** | `100.00%` | `100.00%` | `$2,294.68` | `0.00%` | Hindsight reference (`0.63%` gap) |
+| Lost Sales | **`B5 (Γ=5.0, κ=1.0)`** *(High-$\Gamma$ test)* | **$35,709.59** | **`95.29%`** | **`98.46%`** | `$3,498.92` | `3.65%` | Outperforms under `+32%` volatility |
+| Lost Sales | **`B5 (Γ=1.0, κ=1.0)`** *(Val $\kappa=1$ winner)* | **$35,530.81** | **`94.82%`** | **`98.21%`** | `$3,554.59` | `3.60%` | `52/52 OPTIMAL`, `13.1 s` total |
+| Lost Sales | **`B5 (Γ=7.0, κ=0.5)`** *(Val grid winner)* | **$35,505.33** | **`94.75%`** | `97.70%` | `$3,398.44` | `2.81%` | `52/52 OPTIMAL` |
+| Lost Sales | `B4` *(Deterministic MILP)* | `$35,479.94` | `94.68%` | `97.59%` | `$3,266.02` | `2.88%` | `+$1,338.81` JOV vs `B1-Flex+R1` |
+| Lost Sales | `B2+R1` *(Best Classical on Test)* | `$35,430.18` | `94.55%` | `97.91%` | `$3,281.65` | **`35.98%`** | Severe warehouse congestion |
+| Lost Sales | **`Lagrangian_B5 (Γ=1.0, κ=1.0)`** | **$35,401.40** | **`94.47%`** | **`98.24%`** | `$3,655.67` | **`2.51%`** | Within `-0.36%` of monolithic; `0/52` dual violations |
+| Lost Sales | `B1-Flexible+R1` *(Val Best Classical)* | `$34,141.13` | `91.11%` | `95.68%` | `$3,655.42` | **`39.98%`** | Mid-year stockouts & dock overload |
+| Lost Sales | `B0+R1` / `B3+R1` | `$25,660` / `$25,519` | `68.5%` / `68.1%` | `98.2%` | `$14,490–$14,597` | `0.00%` | Crushed by weekly fixed costs |
+| **Backorder** | `B6_Oracle` *(Offline)* | **$37,479.80** | `100.00%` | `99.91%` | `$2,281.79` | `0.00%` | `0.94%` gap |
+| Backorder | **`B5 (Γ=1.0, κ=1.0)`** | **$35,940.90** | **`95.89%`** | **`98.32%`** | `$3,302.82` | **`0.85%`** | **`+$661.65` VOR over B4**, `0` ending BO |
+| Backorder | `B4` *(Deterministic MILP)* | `$35,279.26` | `94.13%` | `96.15%` | `$2,905.16` | `3.83%` | `292` ending backorders |
+| Backorder | `B1-Flexible+R1` | `$33,597.55` | `89.64%` | `95.19%` | `$4,060.08` | `38.70%` | `+$1,681.71` JOV for B4 |
+
+![52-Week Testing Panorama](phase9/figures/01_testing_52w_panorama.png)
+
+### 3.2 RQ2 — Parallel Lagrangian Decomposition & 12–1,000 SKU Scalability
+
+- **Bit-Exact Parallel Equivalence**: Persistent multiprocessing pool (`W=2, 4`, Windows `spawn`-safe, `1` silent `gurobipy.Env` per worker, `3H` scalar multiplier IPC) matches serial Phase 6 Lagrangian to **`0.00e+00`** max absolute error on every iteration.
+- **Fair Same-Thread Benchmark (`Threads=4` Monolithic vs. `W=4 × Threads=1` Parallel LR, `60 s` TimeLimit)**:
+  - **Deterministic `B4`**: Monolithic Gurobi dominates across `12–500` SKUs (`1.6–26.0 s`, `<1%` gap); parallel LR delivers ultra-tight dual bounds (`0.20%–0.28%` from monolithic LB at `N=250–500`) while heuristic primal recovery holds a `4.2%–6.9%` gap.
+  - **Robust `B5 (Γ=1.0, κ=1.0)`**: Clear crossover—Parallel LR runs **`1.65×` faster** at `N=100` (`23.1 s` vs. `38.0 s`) and at **`N=500` overtakes Monolithic Gurobi on BOTH dual lower bound (`+$2,274.3` / `+2.85%` tighter) and total optimality gap (`13.45%` vs. `13.79%`)** under the identical 60-second budget.
+  - **Strong Scaling & Overhead**: **`3.32×–3.34×`** speedup at `N=500, W=4` (`83%` parallel efficiency); IPC accounts for only **`1.1%–2.1%`** of wall time.
+
+### 3.3 RQ3 — Resource Pricing, Supplier Negotiation Premiums & Cost–Service Frontier
+
+- **Capacity vs. Budget Expansion (Confirmed Out-of-Time on 52-Week Testing)**:
+  - Below `1.00x`, budget relief yields up to `+$2.02/($·wk)` over 26 weeks. Above `1.00x`, weekly budget saturates (`69%–75%` utilization), whereas **`+20%` warehouse capacity still adds `+$359.16` (B4) and `+$540.85` (B5) over 52 Testing weeks** (vs. `+$24` and `-$127` for `+20%` budget) by eliminating downward-shock FIFO deferrals.
+  - Under tight constraints, B5 Lagrangian shadow prices approximate exact monolithic MILP finite differences within **`5.7%–9.1%`**.
+- **Supplier Negotiation Valuation (26-Week Validation, Exact Bisection)**:
+  - **Lead-Time Compression (`L=2w -> 1w`)**: `+$423–$608` profit gain; maximum acceptable unit price premium **`+0.70%–0.75%`** (rising to **`+1.08%–1.62%`** for combined agile terms `L=2w, MOQ=50% -> L=1w, MOQ=10%`).
+  - **MOQ Reduction Alone (`50% -> 10%`)**: Fixed ordering cost $K_i$ dominates lot sizing; never pay more than **`0.10%–0.25%`** unit premium for MOQ cuts alone.
+- **Cost–Service Effective Frontier**: Robust `B5` breaks `B4`'s `98.68%` deterministic fill-rate ceiling and saves `-$4,638` in fixed+holding friction vs. `B3+R1` at higher service. Marginal non-COGS cost jumps **`9.1×`** above the `99.5%` inflection point in Validation (`$140 -> $1,280 / +1 pp`), shifting to `~98.2%–98.7%` (`$614–$703 / +1 pp`) under Testing's higher demand volatility.
+
+![Project Executive Synthesis](phase9/figures/04_project_rq123_overview.png)
+
+---
+
+## 4. Quick Start & Data Setup
+
+### Dependencies
+Install Python dependencies (requires Python 3.10+ and a valid local [Gurobi license](https://www.gurobi.com/solutions/licensing/)):
 
 ```bash
 python -m pip install -r requirements.txt
-python 数据.py
-python experiments.py --time-limit 15 --output-dir results-reproduced
 ```
 
-Use `python experiments.py --help` for options. `experiments.py` invokes the plot functions automatically.
+### Raw M5 Data (Needed Only to Rebuild Phase 1 or Re-Run Phase 9 Testing)
+Download the public [Kaggle M5 Forecasting – Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) files after accepting the competition rules, and place them in the repository root:
+- `calendar.csv`
+- `sales_train_evaluation.csv`
+- `sell_prices.csv`
 
-## Archived results
+*(Note: Frozen Validation artifacts for Phases 2–8 are already sealed in `phase1/`–`phase8/` and can be audited directly without downloading raw M5 CSVs.)*
 
-Start with `results/scenario_summary.csv` and `results/test_performance.png` for the three-scenario comparison. `model_results.csv` reports solver status, objective bounds, and gaps. `marginal_analysis.csv` and `gamma_tradeoff.png` show the cost and shortage trade-offs across uncertainty budgets. The `resource_utilization*`, `shadow_prices.csv`, `shortage_breakdown.csv`, and `budget_sensitivity*` files cover resource usage, conditional shadow prices, backlog, and procurement budget sensitivity. `summary.json` records the settings and headline metrics.
+---
 
-In the archived run, raising Γ from 0 to 1 lowered the historical-scenario shortage rate from 86.5% to 69.1% and raised the modeled test cost from 157,748.10 to 159,586.21. Three of the ten main MILPs reached the time limit. See the solver status and gap columns when comparing plans.
+## 5. Verification & Reproducibility
 
-## 多周期库存补货与预算鲁棒优化
+See [`phase9/REPRODUCIBILITY_GUIDE.md`](phase9/REPRODUCIBILITY_GUIDE.md) for complete phase-by-phase reproduction commands (`Phase 1` through `Phase 9`) and custom enterprise CSV onboarding.
 
-- `models.py` 负责输入校验、确定性与鲁棒 MILP、固定开关 LP 和对偶校验。
-- `experiments.py` 负责全局 Γ 扫描、三种需求回测、边际分析和 SKU 排序。
-- `plots.py` 从实验结果生成 PNG。
+Quick read-only verification:
 
-在本目录使用具备 Gurobi 许可证的 Python 环境运行 `python experiments.py`。依赖为 `gurobipy` 和 `matplotlib`。可用 `--help` 查看参数。CSV 以 UTF-8 BOM 保存，便于 Excel 打开。输出写入 `results/`。
+```bash
+# Chain-verify all frozen manifests & SHA-256 hashes (Phase 2 through Phase 9)
+python -B -m phase9.delivery --verify
 
-## 数学结构
+# Run complete guarded regression suite (Phase 1-9: 130 PASS / 0 FAIL / 1 BLOCKED)
+python -B -m phase9.checks
+```
 
-初始库存为各 SKU 第 1 周的 d_bar，初始欠交与在途订单为零。订货量连续，开关为二元。确定性模型使用给定库存平衡，缺货结转，MOQ 与上界 M_i=B^bud/c_i，期末仓容及仅含变动采购支出的采购预算。目标保留固定、采购、持有与欠交成本。
+### Archived v1 Prototype
+The initial 24-week prototype (`数据.py`, `models.py`, `experiments.py`, `plots.py`, and `results/`) is preserved at the repository root and audited in [`phase0/`](phase0/phase0_report.md) for historical lineage and exact baseline comparison.
 
-固定全部 q、y 后，名义净库存 N_it=I_it−B_it 由库存平衡决定。累计需求冲击的支持函数为 H_it(Γ)=max{Σ_{s≤t} d_hat_is z_is : 0≤z≤1, Σ_{j,s}z_js≤Γ}。该行其余系数为零。强对偶给出 H_it(Γ)=min{Γ a_it+Σ_{s≤t} b_its : a_it+b_its≥d_hat_is, a_it,b_its≥0}。重复偏差值可共用 b，并按出现次数计入目标表达式。
+---
 
-鲁棒 MILP 将每个 SKU 周末的最坏欠交 R_it=max(0,H_it−N_it) 写为 R_it≥Γ a_it+Σ b_its−N_it，保留名义库存平衡、仓容、采购预算和 MOQ，以 p_i R_it 作为欠交成本。由于持有与欠交成本为正，同时增加 I 和 B 会有代价。向上需求冲击让实际库存逐项不超过名义库存，所以名义仓容约束也覆盖全不确定集。Γ=0 恢复确定性模型。
+## 6. Honest Limitations & Future Directions
 
-目标使用名义持有成本加逐项最坏欠交罚金之和，是同一全局不确定集下的保守成本上界。各项最坏值可由不同 z 达到。模型没有把上界之和当作同一个 z 下总成本的精确最大值。订货计划在冲击实现前固定。
+1. **Out-of-Time Shift in Optimal $\Gamma^*$**: While `B5 (Γ=1.0)` dominated in Validation, Testing's looser budget utilization (`68.6%`) combined with `+32.4%` volatility eliminated crowding-out at `Γ=5.0`, making `B5 (Γ=5.0)` the top Lost Sales performer (`+$179` over `Γ=1.0`). Adaptive $\Gamma_t$ tied to live budget utilization and rolling CV is a promising next step.
+2. **Primal Recovery Gap at 500–1,000 SKUs**: Pure heuristic recovery leaves a `10%–15%` gap on large-scale B5 despite superior dual bounds; coupling Lagrangian duals with localized MIP polishing on fractional boundary SKUs could close the remaining gap.
+3. **Uniform Margin Assumption & Censored Sales**: Extending the frozen `CA_1` master to heterogeneous multi-category gross margins and censored-demand reconstruction (e.g., Kaplan–Meier / censored Tobit) is supported natively by the [`configs/custom_example.json`](configs/custom_example.json) interface.
 
-## 实验协议
+---
 
-按输入中逐 SKU、逐周的 d_bar 与 d_hat 优化全 24 周。输入生成脚本使用前 16 周估计这两个量。回测用真实历史需求推进库存、欠交和在途订单，然后只评价第 17–24 周。三种后段需求为真实数据、隔周零或双倍偏差的高波动场景，以及第 19–20 周统一增加两倍偏差的突增场景。压力场景以 d_bar 为起点，允许超出校准不确定集。真实和构造需求均不参与求解。
+## 中文项目概览
 
-回测成本按测试期下单周计采购和固定成本，按结算周计持有和欠交成本。缺货总量是各周新增未即时满足需求之和，满足率为其补数。欠交单位周独立统计，用于解释重复欠交罚金。历史存在的欠交优先由到货补足。固定开关 LP 的影子价格只解释局部边际价值。
+本项目围绕**不确定需求下的多周期、多 SKU 共享资源（采购预算 + 硬仓容）库存补货优化**，完成了从 **Phase 0（旧版基线审计封存）→ Phase 1–4（防泄露数据底座、离散事件仿真引擎、经典基线、精确 DP 验算、确定性与 Bertsimas–Sim 鲁棒 MILP）→ Phase 5–8（三大核心研究问题深度实证）→ Phase 9（52 周时间外终测封版）** 的完整运筹优化与商业决策研究框架（`v9.0.0-final`）。
 
-默认扫描 0 到 288 的多个预算点。每对相邻 Γ 比较目标成本、在测试起点前的备货投入以及三场景等权平均缺货改善。拐点规则取首个边际单位目标成本改善效率低于此前正效率峰值一半的区间，其中目标增量必须为正。管理排序用各周可能影响欠交的偏差、缺货成本与对应下单周采购和期末仓容影子价格构造信号，供逐 SKU 上调服务力度时参考。
+### 核心研究问题与主要结论
 
-SKU 评分为测试周之和，每周分数为 `d_hat * shortage_cost / (unit_cost + unit_cost * (-Pi_budget) + unit_vol * (-Pi_warehouse))`。预算价格取提前期回推的下单周，仓容价格取对应的结算周。管理摘要使用拐点区间左端的方案，未检测到拐点时使用最大扫描点。
+- **RQ1（决策质量与 52 周时间外泛化）**：在 Walmart M5 `CA_1` 12 个冻结 SKU 上执行严格时间防泄露划分（`Train 1–199` → `Validation 200–225` → 一次性只读解封 `Testing 226–277`）。在需求波动激增 `+32.4%` 的 52 周 Testing 期，预登记鲁棒联合优化模型 `B5` 全面超越确定性 `B4` 与全部 10 组经典基线：Lost Sales 模式下 `B5 (Γ=1.0)` 达事后上限 `B6` 的 **`94.82%`**（`B5 (Γ=5.0)` 达 **`95.29%`**），相对最优经典策略的联合优化价值 **JOV = `+$1,338.81`**；Backorder 模式下 `B5` 达 **`95.89%`**，鲁棒净价值 **VOR = `+$661.65`** 且期末零欠交。
+- **RQ2（拉格朗日分解与 12–1,000 SKU 并行扩展）**：自研 SKU 级拉格朗日松弛 + Polyak 次梯度 + 启发式可行修复 + Windows `spawn` 安全持久化多进程池，与串行版本达到 **`0.00e+00`** 比特级等价；在 52 周 Testing 实现 **52/52 零弱对偶违背**、利润距单体 `B5` 仅 `-0.36%`。在 `12–1,000` SKU 同 4 线程 `60s` 公平对标中，鲁棒 `B5` 在 `N=100` 实现 **`1.65×`** 提速，在 **`N=500` 对偶下界与总 Gap 全面反超单体 Gurobi**，4 核强扩展加速比达 **`3.32×–3.34×`**（并行效率 `83%`）。
+- **RQ3（共享资源定价、供应商谈判溢价与 Cost–Service 前沿）**：在 52 周 Testing 上复核确认：基准点以上采购预算已饱和，而 **`+20%` 仓容仍为 B4/B5 增利 `+$359 / +$541`**（有效消除仓容延期收货）；紧资源下 `B5` 拉格朗日影子价格与精确有限差分误差仅 `5.7%–9.1%`。供应商缩短 1 周提前期（`L=2→1`）的盈亏平衡单价溢价上限为 **`+0.70%–0.75%`**（组合降 MOQ 达 **`+1.08%–1.62%`**），单独降 MOQ 溢价上限不超过 `0.25%`。
 
-| 输出 | 内容 |
-| --- | --- |
-| `scenario_summary.csv`、`backtest_detail.csv` | 测试成本、即时服务、期末库存、欠交和逐周明细 |
-| `model_results.csv`、`order_plan.csv` | MILP 状态、最优界、相对间隙、LP 校验和逐周订货 |
-| `marginal_analysis.csv` | 相邻 Γ 的目标成本、测试前下单成本和三个场景的缺货差 |
-| `shadow_prices.csv`、`sku_priority.csv` | 各周 Pi、松弛量和各 Γ 的 SKU 排序 |
-| `summary.json` | 拐点、管理建议和汇总指标 |
-| `test_performance.png`、`gamma_tradeoff.png`、`resource_priority.png` | 实验对比图 |
-
-默认每个 MILP 最多运行 30 秒，目标相对间隙为 0.1%。达到时间上限时使用求解器当前最好可行解，并按该方案的开关求解 LP。相邻目标增量若小到可能被求解间隙覆盖，会在边际表标记。可用 `python experiments.py --time-limit 180 --mip-gap 0.0001` 延长求解并缩小相对间隙。
-
-每个固定开关 LP 都检查目标的原始与对偶一致性、约束可行性、资源对偶符号及互补松弛。累计偏差支持值另外用系数降序核算，仅用于验证对偶证书和最终欠交值。由于每个 SKU 周末最多涉及 24 个冲击，Γ≥24 后每行已饱和。扫描仍保留全局上限 Γ=288，用于验证这一特征。
-
-## 诊断与预算敏感性
-
-- `resource_utilization.csv` 按 Γ 和周报告采购与仓容利用率、松弛量和固定开关 LP 的 Pi。采购支出使用与预算约束相同的变动采购成本。名义仓容用于解释约束对偶，实际仓容按各需求场景重放，前 16 周各场景使用同一真实历史。周利用率允许显示实际需求下的超限。
-- `resource_utilization_summary.csv` 汇总全周期峰值、平均利用率、触及上限周数和正边际节省周数。触及上限按松弛量绝对值不超过 10⁻⁵ 判断，正边际节省按 −Pi 大于 10⁻⁸ 判断。
-- `shortage_breakdown.csv` 按 SKU、场景和测试前／中／后段拆解 Γ=0 与 Γ=1。三个区间分别为第 17–19、20–22 和 23–24 周。每个区间核对「期初欠交 + 新增缺货 − 清偿旧欠交 = 期末欠交」，每个区间也有合计行。全期行直接用测试起止状态计算。
-- `budget_sensitivity.csv` 报告每周采购预算上限取 0.9×、1.0×、1.2×、1.5× 时的场景成本、缺货率、期末欠交、求解间隙、资源统计和相对 1.0× 的变化。`budget_sensitivity_weekly.csv` 保留各预算倍数下的逐周利用率及 Pi。1.0× 复用主扫描的方案，其余预算倍数重新求解，只调整采购预算参数。`--gammas` 自定义扫描时也保留 Γ=0 和 Γ=1。
-- `summary.json` 包含资源诊断、各区间欠交合计和敏感性汇总。`resource_utilization.png`、`shortage_structure.png` 和 `budget_sensitivity.png` 分别展示利用率与对偶、欠交结构和预算敏感性。
-
-## 随附结果
-
-随附文件由 `python experiments.py --time-limit 15` 生成，共扫描 10 个 Γ。三个 MILP 达到时间上限，所有方案的最终相对间隙均低于 0.171%。固定开关 LP 的最大原始—对偶目标差约为 1.2×10⁻⁹。
-
-- 真实需求下，Γ=1 将缺货率从 86.5% 降至 69.1%，测试成本由 157,748.10 增至 159,586.21。在扫描点中，真实需求缺货率最低为 Γ=4 的 65.4%，两种构造场景的缺货率均在 Γ=8 时最低。
-- Γ 从 0.5 升至 1 时，每增加 1,000 单位模型目标成本，三个场景平均少缺约 15.7 件。从 1 升至 2 时，这个数降至 4.5 件，触发拐点规则。同期测试前下单支出减少 480，名义测试期开场库存约增加 252 件。
-- Γ=1 的条件影子价格显示仓容边际节省均为零，预算边际节省最高在第 1–3 周，分别为 64.73、61.78 和 58.76。可优先评估这些周的小幅预算扩张。SKU 评分前五位依次为 FOODS_3_090、FOODS_3_120、FOODS_3_252、FOODS_3_714 和 FOODS_3_587。
+### 文档导航
+- 完整中文最终研究总报告：[`phase9/FINAL_RESEARCH_REPORT.md`](phase9/FINAL_RESEARCH_REPORT.md)
+- 完整复现与企业数据接入指南：[`phase9/REPRODUCIBILITY_GUIDE.md`](phase9/REPRODUCIBILITY_GUIDE.md)
+- 各阶段专项报告与图表数据：[`phase0/`](phase0/phase0_report.md) · [`phase1/`](phase1/phase1_report.md) · [`phase2/`](phase2/engine_specification.md) · [`phase3a/`](phase3a/policy_definitions.md) · [`phase3b/`](phase3b/allocation_definitions.md) · [`phase3c/`](phase3c/phase3c_report.md) · [`phase4/`](phase4/phase4_report.md) · [`phase5/`](phase5/phase5_report.md) · [`phase6/`](phase6/phase6_report.md) · [`phase7/`](phase7/phase7_report.md) · [`phase8/`](phase8/phase8_report.md) · [`phase9/`](phase9/FINAL_RESEARCH_REPORT.md)

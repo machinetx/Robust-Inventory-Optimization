@@ -1,0 +1,21 @@
+{
+  "store_id": "CA_1",
+  "n_skus": 12,
+  "testing_periods_start": 226,
+  "testing_periods_end": 277,
+  "testing_weeks": 52,
+  "testing_start_date": "2015-05-23",
+  "testing_end_date": "2016-05-20",
+  "dev_1_225_exact_match": true,
+  "testing_total_demand": 93895,
+  "testing_mean_weekly_demand": 1805.673076923077,
+  "testing_std_weekly_demand": 385.225410008007,
+  "testing_min_weekly_demand": 1121,
+  "testing_max_weekly_demand": 2766,
+  "validation_total_demand": 48854,
+  "validation_mean_weekly_demand": 1879.0,
+  "validation_std_weekly_demand": 290.93916889961724,
+  "testing_zero_sales_rows": 91,
+  "testing_missing_price_rows": 0,
+  "testing_opening_sha256": "a68c2041eb3e4f56454a7bb78fabe4c5dcd75d28e0430969bcc6cc802eae7d5e"
+}

@@ -1,0 +1,13 @@
+﻿instance_id,display_label,max_lambda_budget,max_lambda_cap_end,max_lambda_cap_peak
+SYN_LooseBudget_LS_B4,"Loose
+(Syn)",0.0,0.0,0.0
+SYN_TightBudget_LS_B4,"Tight Bud
+(Syn B4)",0.33944061403097614,0.0,0.0
+SYN_TightCapacity_LS_B4,"Tight Cap
+(Syn B4)",0.0,0.0,0.49603152155266755
+SYN_TightCapacity_LS_B5,"Tight Cap
+(Syn B5)",0.0,0.0,0.6231378696614901
+M5_P200_B4_lost_sales,"M5 P200
+(B4)",0.0406603226020155,0.0,0.0001634259791516106
+M5_P200_B5_G1.0_K1.0_lost_sales,"M5 P200
+(B5 G1)",0.08819836280079335,4.48138823144643e-05,0.0001883869184201032

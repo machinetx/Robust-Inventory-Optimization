@@ -1,0 +1,13 @@
+﻿rq,metric,value,unit
+RQ1,Testing 52w B0+R1 (% B6 LS),68.47742636705172,%
+RQ1,Testing 52w B1-Flex+R1 (% B6 LS),91.10880048284669,%
+RQ1,Testing 52w B4 (% B6 LS),94.68154797457676,%
+RQ1,Testing 52w B5 G=1.0 (% B6 LS),94.81730119020888,%
+RQ1,Testing 52w B5 G=5.0 (% B6 LS),95.29438607632851,%
+RQ1,Testing 52w B5 G=1.0 (% B6 BO),95.89406438393522,%
+RQ2,B5 N=100 Parallel LR vs Gurobi Speedup,1.6454269614217598,x
+RQ2,B5 N=500 Parallel LR LB Gain vs Gurobi,2274.3,USD
+RQ2,B4/B5 N=500 W=4 Strong Speedup,3.34,x
+RQ3,Testing 52w B5 +20% Capacity Gain,540.8540913461475,USD
+RQ3,Testing 52w B5 +20% Budget Gain,-127.078778846153,USD
+RQ3,Val 26w B5 LeadTime 2w->1w Breakeven,0.7462873250659242,%

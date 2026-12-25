@@ -1,0 +1,234 @@
+﻿parameter_name,mathematical_symbol,current_value,unit,time_unit,source_file,source_location,calculation_formula,evidence_level,business_interpretation,potential_problem,recommended_treatment,requires_sensitivity_analysis,sku
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_2_197
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_2_197
+average_price,P_i,3.42,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_2_197
+demand_mean,d_bar,108.88,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_2_197
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_2_197
+diagnostic_sd,s_i,19.064364662899205,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_2_197
+uncertainty_radius,d_hat,28.12,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_2_197
+sample_upside,u_i,28.125,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_2_197
+purchasing_cost,c_i,2.05,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_2_197
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_2_197
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_2_197
+holding_cost,h_i,0.061,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_2_197
+backorder_cost,p_i,6.16,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_2_197
+lead_time,L_i,1,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_2_197
+MOQ,m_i,54,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_2_197
+unit_volume,v_i,1.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_2_197
+initial_inventory,I_i0,108.88,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_2_197
+order_upper,M_i,1004.3707317073172,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_2_197
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_080
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_080
+average_price,P_i,1.68,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_080
+demand_mean,d_bar,119.81,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_080
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_080
+diagnostic_sd,s_i,16.60609827744013,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_080
+uncertainty_radius,d_hat,29.95,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_080
+sample_upside,u_i,29.1875,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_080
+purchasing_cost,c_i,1.01,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_080
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_080
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_080
+holding_cost,h_i,0.03,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_080
+backorder_cost,p_i,3.02,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_080
+lead_time,L_i,2,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_080
+MOQ,m_i,60,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_080
+unit_volume,v_i,1.5,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_080
+initial_inventory,I_i0,119.81,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_080
+order_upper,M_i,2038.5742574257426,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_080
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_090
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_090
+average_price,P_i,1.5708333333333335,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_090
+demand_mean,d_bar,264.94,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_090
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_090
+diagnostic_sd,s_i,215.2863113004014,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_090
+uncertainty_radius,d_hat,568.06,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_090
+sample_upside,u_i,568.0625,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_090
+purchasing_cost,c_i,0.94,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_090
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_090
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_090
+holding_cost,h_i,0.028,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_090
+backorder_cost,p_i,2.83,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_090
+lead_time,L_i,1,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_090
+MOQ,m_i,132,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_090
+unit_volume,v_i,2.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_090
+initial_inventory,I_i0,264.94,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_090
+order_upper,M_i,2190.3829787234044,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_090
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_120
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_120
+average_price,P_i,4.98,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_120
+demand_mean,d_bar,210.62,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_120
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_120
+diagnostic_sd,s_i,112.25142909261037,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_120
+uncertainty_radius,d_hat,180.38,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_120
+sample_upside,u_i,180.375,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_120
+purchasing_cost,c_i,2.99,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_120
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_120
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_120
+holding_cost,h_i,0.09,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_120
+backorder_cost,p_i,8.96,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_120
+lead_time,L_i,2,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_120
+MOQ,m_i,105,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_120
+unit_volume,v_i,1.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_120
+initial_inventory,I_i0,210.62,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_120
+order_upper,M_i,688.6153846153845,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_120
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_252
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_252
+average_price,P_i,1.58,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_252
+demand_mean,d_bar,228.81,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_252
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_252
+diagnostic_sd,s_i,41.39278318741082,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_252
+uncertainty_radius,d_hat,65.19,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_252
+sample_upside,u_i,65.1875,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_252
+purchasing_cost,c_i,0.95,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_252
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_252
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_252
+holding_cost,h_i,0.028,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_252
+backorder_cost,p_i,2.84,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_252
+lead_time,L_i,1,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_252
+MOQ,m_i,114,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_252
+unit_volume,v_i,1.5,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_252
+initial_inventory,I_i0,228.81,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_252
+order_upper,M_i,2167.326315789474,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_252
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_541
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_541
+average_price,P_i,1.0,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_541
+demand_mean,d_bar,10.88,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_541
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_541
+diagnostic_sd,s_i,12.098898021445313,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_541
+uncertainty_radius,d_hat,21.12,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_541
+sample_upside,u_i,21.125,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_541
+purchasing_cost,c_i,0.6,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_541
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_541
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_541
+holding_cost,h_i,0.018,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_541
+backorder_cost,p_i,1.8,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_541
+lead_time,L_i,2,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_541
+MOQ,m_i,5,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_541
+unit_volume,v_i,2.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_541
+initial_inventory,I_i0,10.88,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_541
+order_upper,M_i,3431.6000000000004,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_541
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_555
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_555
+average_price,P_i,1.68,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_555
+demand_mean,d_bar,117.94,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_555
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_555
+diagnostic_sd,s_i,20.230237269987715,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_555
+uncertainty_radius,d_hat,42.06,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_555
+sample_upside,u_i,42.0625,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_555
+purchasing_cost,c_i,1.01,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_555
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_555
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_555
+holding_cost,h_i,0.03,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_555
+backorder_cost,p_i,3.02,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_555
+lead_time,L_i,1,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_555
+MOQ,m_i,59,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_555
+unit_volume,v_i,1.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_555
+initial_inventory,I_i0,117.94,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_555
+order_upper,M_i,2038.5742574257426,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_555
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_586
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_586
+average_price,P_i,1.68,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_586
+demand_mean,d_bar,254.88,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_586
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_586
+diagnostic_sd,s_i,46.2585127300911,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_586
+uncertainty_radius,d_hat,84.12,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_586
+sample_upside,u_i,84.125,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_586
+purchasing_cost,c_i,1.01,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_586
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_586
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_586
+holding_cost,h_i,0.03,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_586
+backorder_cost,p_i,3.02,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_586
+lead_time,L_i,2,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_586
+MOQ,m_i,127,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_586
+unit_volume,v_i,1.5,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_586
+initial_inventory,I_i0,254.88,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_586
+order_upper,M_i,2038.5742574257426,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_586
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_587
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_587
+average_price,P_i,2.48,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_587
+demand_mean,d_bar,170.19,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_587
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_587
+diagnostic_sd,s_i,22.489164057385505,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_587
+uncertainty_radius,d_hat,47.81,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_587
+sample_upside,u_i,47.8125,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_587
+purchasing_cost,c_i,1.49,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_587
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_587
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_587
+holding_cost,h_i,0.045,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_587
+backorder_cost,p_i,4.46,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_587
+lead_time,L_i,1,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_587
+MOQ,m_i,85,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_587
+unit_volume,v_i,2.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_587
+initial_inventory,I_i0,170.19,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_587
+order_upper,M_i,1381.8523489932886,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_587
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_714
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_714
+average_price,P_i,1.58,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_714
+demand_mean,d_bar,139.25,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_714
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_714
+diagnostic_sd,s_i,46.1872998416953,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_714
+uncertainty_radius,d_hat,120.75,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_714
+sample_upside,u_i,120.75,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_714
+purchasing_cost,c_i,0.95,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_714
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_714
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_714
+holding_cost,h_i,0.028,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_714
+backorder_cost,p_i,2.84,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_714
+lead_time,L_i,2,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_714
+MOQ,m_i,70,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_714
+unit_volume,v_i,1.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_714
+initial_inventory,I_i0,139.25,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_714
+order_upper,M_i,2167.326315789474,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_714
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_741
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_741
+average_price,P_i,1.3500000000000003,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_741
+demand_mean,d_bar,83.0,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_741
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_741
+diagnostic_sd,s_i,22.500370367322105,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_741
+uncertainty_radius,d_hat,36.0,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_741
+sample_upside,u_i,36.0,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_741
+purchasing_cost,c_i,0.81,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_741
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_741
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_741
+holding_cost,h_i,0.024,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_741
+backorder_cost,p_i,2.43,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_741
+lead_time,L_i,1,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_741
+MOQ,m_i,42,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_741
+unit_volume,v_i,1.5,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_741
+initial_inventory,I_i0,83.0,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_741
+order_upper,M_i,2541.9259259259256,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_741
+sales,S_it,逐周见 m5_subset_weekly.csv demand,件,周,数据.py,25–41,sum(qty in wm_yr_wk),A,观测销售量,受缺货截尾和残周影响,保留可售及覆盖天数,否,FOODS_3_808
+selling_price,P_it,逐周见 m5_subset_weekly.csv sell_price,USD/件,周,数据.py,43–49,门店×SKU×周关联,A,M5售价,非进价,保留发布时间,否,FOODS_3_808
+average_price,P_i,1.0,USD/件,24周,数据.py,75,mean(P_it),B,算术均价,含测试期,改用截至决策时点可见值,是,FOODS_3_808
+demand_mean,d_bar,18.62,件/周,前16周,数据.py,62–69,"round(mean(S),2)",B,名义需求,使用历史段内的未来值,逐期截至上期估计,是,FOODS_3_808
+demand_std,sigma_i,未使用,件/周,前16周,数据.py,61–70,无,U,未进入模型,不能用标准差解释半径,可作诊断,否,FOODS_3_808
+diagnostic_sd,s_i,18.33348484785876,件/周,前16周,phase0/tests/parameters.py,diagnostic_sd,sample sd(ddof=1),B,审计附算,非原输入,仅诊断,否,FOODS_3_808
+uncertainty_radius,d_hat,41.38,件/周,前16周,数据.py,63–70,"round(max(max(S)-mean(S),0.25*mean(S)),2)",E,样本上偏差加人为下限,极值敏感,单独校准下限,是,FOODS_3_808
+sample_upside,u_i,41.375,件/周,前16周,数据.py,65,max(S)-mean(S),B,经验上偏差,样本短,验证稳定性,是,FOODS_3_808
+purchasing_cost,c_i,0.6,USD/件,静态,数据.py,76,"round(0.6*P_i,2)",E,代理进价,无供应商依据,外部配置或采购记录,是,FOODS_3_808
+gross_margin,P_i-c_i,未建模,USD/件,静态,models.py,108–109,可推算 P_i-c_i,U,单位毛利,无真实进价,取实际成本后计算,是,FOODS_3_808
+fixed_order_cost,K_i,40.0,USD/SKU订单,下单周,数据.py,79,40,E,开关费用,未合并供应商订单,明确计费主体,是,FOODS_3_808
+holding_cost,h_i,0.018,USD/(件·周),周,数据.py,77,"round(0.03*c_i,3)",E,期末持有,简单年化高,按年率及周长换算,是,FOODS_3_808
+backorder_cost,p_i,1.8,USD/(件·周),周,数据.py,78,"round(1.8*P_i,2)",E,累计欠交惩罚,持续计费,单列服务罚金依据,是,FOODS_3_808
+lead_time,L_i,2,周,周,数据.py,81,1+idx%2,E,下单到收货,依字典序,按采购记录配置,是,FOODS_3_808
+MOQ,m_i,9,件/单,下单周,数据.py,80,int(round(0.5*d_bar)),E,最低订购,非合同数据,核实交易条款,是,FOODS_3_808
+unit_volume,v_i,2.0,抽象体积/件,静态,数据.py,82,1+0.5*(idx%3),E,单位占用,依字典序,统一物理体积,是,FOODS_3_808
+initial_inventory,I_i0,18.62,件,期初,models.py,80,第一周d_bar × 1周,E,初始现货,长提前期缺保护,读取状态或预热,是,FOODS_3_808
+order_upper,M_i,3431.6000000000004,件,周,models.py,85–86,budget_limit/c_i,E,开关联动上界,随预算变化,与真实供给上限取小,是,FOODS_3_808
+store,store,CA_1,门店,静态,数据.py,13,指定,E,研究对象,单店,可配置,是,全局
+sku_count,n,12,SKU,静态,数据.py,14–23,全validation销量前12,E,范围,未来选择,历史截点筛选,是,全局
+horizon,T,24,周标签,一次,数据.py,"15,36",末24标签,E,优化期,末期2天,完整周,是,全局
+calibration,H,16,周,一次,数据.py,57,前16期,E,估计窗,覆盖计划开头,分离校准期,是,全局
+scoring,T-H,8,周标签,一次,experiments.py,56,17–24,E,评分窗,51天,独立测试,是,全局
+radius_floor,rho,0.25,比例,周,数据.py,65,0.25,E,半径下限,未经验证,验证集校准,是,全局
+budget,A,2058.96,USD,每周,数据.py,95–98,"round(0.90*sum(c*d_bar),2)",E,仅变动进价,结构性不足,外部预算,是,全局
+capacity,C,2155.35,抽象体积,周末,数据.py,94–97,"round(0.85*sum(v*d_bar),2)",E,静态容量,重建为2155.34,显式舍入与物理容量,是,全局
+initial_backlog,B_i0,0,件,期初,models.py,80,净库存初始化,E,无欠单,无实际状态,按状态输入,是,全局
+pipeline,P_i0,0,件,期初,models.py,81–82,t-L<1到货为0,E,无期前订单,冷启动,按到期周输入,是,全局
+lost_sales_cost,l_i,未实现,USD/件,事件,experiments.py,39–55,无,U,丢失销售,当前全部结转,按业务模式设置,是,全局
+order_multiple,k_i,未实现,件/批,订单,models.py,70–74,无,U,包装倍数,允许小数,按合同配置,是,全局
+gamma,Gamma,0|0.5|1|2|4|8|12|18|24|288,标准化偏差数,全期,experiments.py,260–262,"[0,12*24]内扫描",E,不确定性预算,行饱和,只用验证集选择,是,全局
+budget_multiplier,b,0.9|1|1.2|1.5,倍,每周,experiments.py,"17–19,162–190","A*b, Gamma=0/1",E,预算情景,基数已打折,与正常预算区分,是,全局
+stress,z,交替或第19–20期,倍,测试周,experiments.py,25–36,d_bar+2*d_hat 或 d_bar,E,构造压力,可超集合,独立报告,是,全局
+knee_ratio,r,0.5,比例,扫描,experiments.py,218–238,效率低于此前正峰值一半,E,三场景等权拐点,测试选参,预注册验证规则,是,全局
+terminal_value,V,未设置,USD,期末,models.py,108–119,仅末期常规成本,E,尾部处理,末端偏差,单独设计终值,是,全局
